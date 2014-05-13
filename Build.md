@@ -53,7 +53,10 @@ skynet 自带了一份 Lua 5.2.3 的源代码。并在官方版本的基础上�
 
 Windows
 =====
-skynet 没有支持 Windows 平台的计划。但社区中有同学成功移植到 Windows 下。如有这方面的需要，请自行联系 [[Community]] 。
+skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[3]。
+
+如有这方面的需要，请自行联系 [[Community]] 。
 
 [1]: https://github.com/cloudwu/skynet/releases
 [2]: https://github.com/jemalloc/jemalloc
+[3]: https://github.com/peimin/skynet-windows
