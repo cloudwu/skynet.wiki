@@ -35,7 +35,7 @@ socket api 中有两个不同的写操作。对应 skynet 为每个 socket 设�
 
 socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可以把 id 这个数字通过消息发送给其它服务，其他服务也可以去操作它。任何一个服务需要调用 **socket.start(id)** 以获得 socket 的数据。注：skynet 框架是根据调用 start 这个 api 的位置来决定把对应 socket 上的数据转发到哪里去的。
 
-* **socket.abandon(id) ** 清除 socket id 在本服务内的数据结构，但并不关闭这个 socket 。这可以用于你把 id 发送给其它服务，以转交 socket 的控制权。
+* **socket.abandon(id)** 清除 socket id 在本服务内的数据结构，但并不关闭这个 socket 。这可以用于你把 id 发送给其它服务，以转交 socket 的控制权。
 
 ----
 
