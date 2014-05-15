@@ -58,11 +58,34 @@ socket channel 就是依靠创建时是否提供 response 函数来决定工作�
 
 在模式 2 下，request 的参数有所变化。第 2 个参数不再是 response 函数（它已经在创建时给出），而是一个 session 。这个 session 可以是任意类型，但需要和 response 函数返回的类型一致。socket channel 会帮你匹配 session 而让 request 返回正确的值。
 
+**channel:close()** 可以关闭一个 channel ，通常你可以不必主动关闭它，gc 会回收 channel 占用的资源。
+
 ----
 
 socket channel 在创建时，并不会立即建立连接。如果你什么都不做，那么连接建立会推迟到第一次 request 请求时。这种被动建立连接的过程会不断的尝试，即使第一次没有连接上，也会重试。
 
 你也可以主动调用 channel:connect(true) 尝试连接一次。如果失败，抛出 error 。这里参数 true 表示只尝试一次，如果不填这个参数，则一直重试下去。
+
+由于连接可能发生在任何 request 之前（只要前一次操作检测到连接是断开状态就会重新发起连接），所以 socket channel 支持认证流程，允许在建立连接后，立刻做一些交互。如果开启这个功能，需要在创建 channel 时，填写一个 auth 函数。和 response 函数一样，会给它传入一个 sock 对象。auth 函数不需要返回值，如果认证失败，在 auth 函数中抛出 error 即可。
+
+----
+
+socket channel 也可用于仅发包而不接收回应。只需要在 request 调用时不填写 response 即可。
+
+channel:response 则可以用来单向接收一个包。
+```lua
+channel:request(req)
+local resp = channel:response(dispatch)
+
+-- 等价于
+
+local resp = channel:request(req, dispatch)
+```
+
+----
+
+关于 socket channel 的具体用法除了阅读 lualib/socketchannel.lua （同时这也是理解 socket 模块的好材料）的实现外，也可以阅读 lualib/redis.lua 和 lualib/mongo.lua 这两个为 skynet 编写的数据库 driver 。
+
 
 
 
