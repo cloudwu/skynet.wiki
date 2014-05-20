@@ -119,6 +119,12 @@ patch 中可以包含一个 **function hotfix(...)** 函数，在 patch 提交�
 
 所以，你也可以提交一个仅包含 hotfix 函数的 patch ，而不修改任何代码。这样的 patch 通常用于查看 snax 服务的内部状态（内部 local 变量的值），或用于修改它们。
 
+注：不可以在 patch 中增加新的远程方法。
 
+----
+
+test/testping.lua 是对 pingserver 的调用范例，你可以查看它加深理解。
+
+snax 的实现分两部分：让服务工作起来的框架，实现在 service/snaxd.lua ；snax 的 api ，在 lualib/snax.lua 以及 lualib/snax/* 中。有兴趣的同学可以阅读源码。
 
 
