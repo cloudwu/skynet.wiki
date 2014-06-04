@@ -22,8 +22,6 @@ skynet 对 malloc api 做了 hook ，用来统计 skynet 内部服务分别占�
 
 而在 MacOSX 下，这种 hook 手段是不成立的。需要额外编写 memory zone ，这将引入更多复杂的问题，所以直接在编译时就关闭了 jemaloc 。如果你在 linux 下也不想使用 jemalloc 以及 skynet 自带的服务内存统计模块，那么可以参考 platform.mk 中针对 macosx 的写法关闭它们。
 
-在 freeBSD 下, hook 也有一些问题( `pthread_getspecific` 不能在 hook 里调用 ) , 所以也关闭了 memory hook 。
-
 注意：编译 jemmaloc 需要先安装 autoconf 工具。
 
 如果你是通过 git clone 得到的 skynet 的源代码，那么你应该已经安装了 git 。Makefile 里编写的规则会自动下载 jemalloc 的代码；如果你是直接下载的 skynet 源码包，就有可能无法自动工作。那么你可能需要手工把 jemalloc 下载到 3rd 目录下，或在 skynet 源码服务下运行 git init 将其初始化为一个 git 仓库，让 git submodule 可以正常工作。
