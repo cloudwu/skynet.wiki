@@ -6,7 +6,7 @@
 git clone https://github.com/cloudwu/skynet.git
 ```
 
-或者下载最新的 release 包[1]，自行解开。
+或者下载最新的 release 包[1]，自行解开。但下载的源代码包中并不包含 jemalloc[2] ，请自行下载放在 3rd/jemalloc 目录下。
 
 编译工具
 ======
