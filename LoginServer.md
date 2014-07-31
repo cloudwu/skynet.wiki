@@ -81,8 +81,6 @@ function server.command_handler(command, source, ...)
 ```
 command 是第一个参数，通常约定为指令类型。source 是发送来源地址，通常可以忽略掉。这个函数的返回值会作为回应返回给请求方。
 
-command 不可以是 `register_slave` ，这个指令保留用于内部用途。
-
 你可以把登陆服务器做为一个单独的 skynet 进程使用，并用 cluster 模块和其它 skynet 进程做集群间通讯；也可以启动在一个 skynet 节点中。在附带的例子 examples/login/logind.lua 中，使用的后一种形式。
 
 你可以参考 examples/login/client.lua 来实现配套的客户端。
