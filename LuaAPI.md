@@ -124,10 +124,14 @@ skynet.ret 在同一个消息处理的 coroutine 中只可以被调用一次，�
 
 `skynet.kill(address)` 可以用来强制关闭别的服务。但强烈不推荐这样做。因为对象会在任意一条消息处理完毕后，毫无征兆的退出。所以推荐的做法是，发送一条消息，让对方自己善后以及调用 `skynet.exit` 。注：`skynet.kill(skynet.self())` 不完全等价于 `skynet.exit()` ，后者更安全。
 
-`skynet.newservice(name, ...)` 用于启动一个新的服务。name 是脚本的名字（不用写 .lua 后缀）。只有被启动的脚本的 start 函数返回后，这个 API 才会返回启动的服务的地址，这是一个阻塞 API 。如果被启动的脚本在初始化环节抛出异常，或在初始化完成前就调用 `skynet.exit` 退出，｀skynet.newservice` 都会抛出异常。如果被启动的脚本的 start 函数是一个永不结束的循环，那么 newservice 也会被永远阻塞住。
+`skynet.newservice(name, ...)` 用于启动一个新的 Lua 服务。name 是脚本的名字（不用写 .lua 后缀）。只有被启动的脚本的 start 函数返回后，这个 API 才会返回启动的服务的地址，这是一个阻塞 API 。如果被启动的脚本在初始化环节抛出异常，或在初始化完成前就调用 `skynet.exit` 退出，｀skynet.newservice` 都会抛出异常。如果被启动的脚本的 start 函数是一个永不结束的循环，那么 newservice 也会被永远阻塞住。
+
+注意：启动参数其实是以字符串拼接的方式传递过去的。所以不要在参数中传递复杂的 Lua 对象。接收到的参数都是字符串，且字符串中不可以有空格（否则会被分割成多个参数）。这种参数传递方式是历史遗留下来的，有很多潜在的问题。目前推荐的惯例是，让你的服务响应一个启动消息。在 newservice 之后，立刻调用 `skynet.call` 发送启动请求。
+
+`skynet.launch(servicename, ...)` 用于启动一个 C 模块的服务。由于 skynet 主要用 lua 编写服务，所以它用的并不多。
 
 时钟和线程
-＝＝＝＝＝
+========
 
 skynet 的内部时钟精度为 1/100 秒。 
 
