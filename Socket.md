@@ -1,4 +1,4 @@
-skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端口，或发起一个 TCP 连接。但具体的操作结果要等待 skynet 的事件徽调。skynet 会把结果以 `PTYPE_SOCKET` 类型的消息发送给发起请求的服务。
+skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端口，或发起一个 TCP 连接。但具体的操作结果要等待 skynet 的事件h回调。skynet 会把结果以 `PTYPE_SOCKET` 类型的消息发送给发起请求的服务。
 
 在处理实际业务中，这样的 API 很难使用，所以又提供了一组阻塞模式的 lua API 用于 TCP socket 的读写。它是对 C API 的封装。
 
