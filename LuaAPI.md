@@ -126,3 +126,28 @@ skynet.ret 在同一个消息处理的 coroutine 中只可以被调用一次，�
 
 `skynet.newservice(name, ...)` 用于启动一个新的服务。name 是脚本的名字（不用写 .lua 后缀）。只有被启动的脚本的 start 函数返回后，这个 API 才会返回启动的服务的地址，这是一个阻塞 API 。如果被启动的脚本在初始化环节抛出异常，或在初始化完成前就调用 `skynet.exit` 退出，｀skynet.newservice` 都会抛出异常。如果被启动的脚本的 start 函数是一个永不结束的循环，那么 newservice 也会被永远阻塞住。
 
+时钟和线程
+＝＝＝＝＝
+
+skynet 的内部时钟精度为 1/100 秒。 
+
+`skynet.now()` 将返回 skynet 节点进程启动的时间。这个返回值的数值本身意义不大，不同节点在同一时刻取到的值也不相同。只有两次调用的差值才有意义。用来测量经过的时间。每 100 表示真实时间 1 秒。这个函数的开销小于查询系统时钟。在同一个时间片内（没有因为阻塞 API 挂起），这个值是不变的。
+
+`skynet.starttime()` 返回 skynet 节点进程启动的 UTC 时间，以秒为单位。
+
+`skynet.time()` 返回以秒为单位（精度为小数点后两位）的 UTC 时间。它时间上等价于：`skynet.now()/100 + skynet.starttime()`
+
+`skynet.sleep(ti)` 将当前 coroutine 挂起 ti 个单位时间。一个单位是 1/100 秒。它是向框架注册一个定时器实现的。框架会在 ti 时间后，发送一个定时器消息来唤醒这个 coroutine 。这是一个阻塞 API 。它的返回值会告诉你是时间到了，还是被 `skynet.wakeup` 唤醒 （返回 "BREAK"）。
+
+`skynet.yield()` 相当于 `skynet.sleep(0)` 。交出当前服务对 CPU 的控制权。通常在你想做大量的操作，又没有机会调用阻塞 API 时，可以选择调用 yield 让系统跑的更平滑。
+
+`skynet.timeout(ti, func)` 让框架在 ti 个单位时间后，调用 func 这个函数。这不是一个阻塞 API ，当前 coroutine 会继续向下运行，而 func 将来会在新的 coroutine 中执行。
+
+skynet 的定时器实现的非常高效，所以一般不用太担心性能问题。不过，如果你的服务想大量使用定时器的话，可以考虑一个更好的方法：即尽量只使用一个 `skynet.timeout` ，用它来触发自己的定时事件模块。这样可以减少大量从框架发送到服务的消息数量。毕竟一个服务在同一个单位时间能处理的外部消息数量是有限的。
+
+`skynet.fork(func, ...)` 从功能上，它等价于 `skynet.timeout(0, function() func(...) end)` 但是比 timeout 高效一点。因为它并不需要向框架注册一个定时器。
+
+`skynet.wait()` 把当前 coroutine 挂起。通常这个函数需要结合 `skynet.wakeup` 使用。
+
+`skynet.wakeup(co)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。
+
