@@ -69,11 +69,14 @@ else
 skynet.start(function()
 	local agent = {}
 	for i= 1, 20 do
-		agent[i] = skynet.newservice(SERVICE_NAME, "agent")  -- 启动 20 个代理服务用于处理 http 请求
+		-- 启动 20 个代理服务用于处理 http 请求
+		agent[i] = skynet.newservice(SERVICE_NAME, "agent")  
 	end
 	local balance = 1
-	local id = socket.listen("0.0.0.0", 8001)  -- 监听一个 web 端口
-	socket.start(id , function(id, addr)  -- 当一个 http 请求到达的时候, 把 socket id 分发到事先准备好的代理中去处理。
+	-- 监听一个 web 端口
+	local id = socket.listen("0.0.0.0", 8001)  
+	socket.start(id , function(id, addr)  
+		-- 当一个 http 请求到达的时候, 把 socket id 分发到事先准备好的代理中去处理。
 		skynet.error(string.format("%s connected, pass it to agent :%08x", addr, agent[balance]))
 		skynet.send(agent[balance], "lua", id)
 		balance = balance + 1
