@@ -37,7 +37,7 @@ local skynet = require "skynet"
 
 `skynet.register(name)` 可以为自己注册一个别名。（别名必须在 32 个字符以内）
 
-`skynet.name(name, address)` 为一个地址命名。`skynet.name(name, skynet.self())` 和 `skynet.name(name)` 功能等价。
+`skynet.name(name, address)` 为一个地址命名。`skynet.name(name, skynet.self())` 和 `skynet.register(name)` 功能等价。
 
 这个名字一旦注册，是在 skynet 系统中通用的，你需要自己约定名字的管理的方法。
 
@@ -154,4 +154,3 @@ skynet 的定时器实现的非常高效，所以一般不用太担心性能问�
 `skynet.wait()` 把当前 coroutine 挂起。通常这个函数需要结合 `skynet.wakeup` 使用。
 
 `skynet.wakeup(co)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。
-
