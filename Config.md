@@ -36,7 +36,12 @@ cpath = root.."cservice/?.so"
 
 lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 
-* **lualoader** 用哪一个 lua 代码加载 lua 服务。通常配置为 lualib/loader.lua ，再由这段代码解析服务名称，进一步加载 lua 代码。snlua 会将下面几个配置项取出，放在初始化好的 lua 虚拟机的全局变量中。具体可参考实现。
+* **lualoader** 用哪一段 lua 代码加载 lua 服务。通常配置为 lualib/loader.lua ，再由这段代码解析服务名称，进一步加载 lua 代码。snlua 会将下面几个配置项取出，放在初始化好的 lua 虚拟机的全局变量中。具体可参考实现。
+ * SERVICE_NAME 第一个参数，通常是服务名。
+ * LUA_PATH config 文件中配置的 lua_path 。
+ * LUA_CPATH config 文件中配置的 lua_cpath 。
+ * LUA_PRELOAD config 文件中配置的 preload 。
+ * LUA_SERVICE config 文件中配置的 luaservice 。
 * **luaservice** lua 服务代码所在的位置。可以配置多项，以 ; 分割。如果 lua 服务以一个目录而不是单个文件提供，最终找到的路径还会被添加到 package.path 中。
 * **lua_path** 将添加到 package.path 中的路径，供 require 调用。
 * **lua_cpath** 将添加到 package.cpath 中的路径，供 require 调用。
