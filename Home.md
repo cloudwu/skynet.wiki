@@ -6,7 +6,7 @@ Welcome to the skynet wiki!
 
 skynet 的文档目前并不完善，依赖社区的持续建设。由于 skynet 本身并不复杂，所以建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。
 
-[[Build]] skynet 非常简单，动手编译一个试着玩一下是个很好的开始。examples 和 test 目录下有些例子。如果你想自己动手做二次开发，可以阅读一下 [[Config]] 的方式。
+[[Build]] skynet 非常简单，动手编译一个试着玩一下是个很好的开始。examples 和 test 目录下有些例子。如果你想自己动手做二次开发，你可以从理解 [[Bootstrap]] 开始。
 
 虽然 skynet 的核心是由 C 语言编写，但如果只是简单使用 skynet ，并不要求 C 语言基础。Lua 是必要的开发语言，你只需要懂得 Lua 就可以使用 [[LuaAPI]] 做开发了。另外，[[Snax]] 可能会是更简单的方式。当然只有这些仅仅可以让 skynet 内部的服务相互通讯，做到给客户端提供服务，还需要使用 [[Socket]] API ，或者使用已经编写好的 [[GateServer]] 模板解决大量客户端接入的问题。
 
