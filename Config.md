@@ -48,3 +48,9 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 * **preload** 在设置完 package 中的路径后，加载 lua 服务代码前，loader 会尝试先运行一个 preload 制定的脚本，默认为空。
 * **snax** 用 snax 框架编写的服务的查找路径。
 
+另外，你也可以把一些配置选项配置在环境变量中。比如，你可以把 thread 配置在 `SKYNET_THREAD` 这个环境变量里。你可以在 config 文件中写：
+```
+thread=$SKYNET_THREAD
+```
+这样，在 skynet 启动时，就会用 `SKYNET_THREAD` 这个环境变量的值替换掉 config 中的 `@SKYNET_THREAD` 了。
+
