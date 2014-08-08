@@ -89,7 +89,7 @@ service/gate.lua 是一个实现完整的网关服务器，同时也可以作为
 
 gate 服务启动后，并非立刻开始监听。要让 gate 服务器开启监听端口，可以通过 lua 协议向它发送一个 open 指令，附带一个启动参数表，下面是一个示范：
 ```lua
-skynet.call(gate, "lua", "start", {
+skynet.call(gate, "lua", "open", {
     host = "127.0.0.1", -- 监听地址 127.0.0.1
 	port = 8888,    -- 监听端口 8888
 	maxclient = 1024,   -- 最多允许 1024 个外部连接同时建立
