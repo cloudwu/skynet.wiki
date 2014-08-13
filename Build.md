@@ -51,6 +51,8 @@ skynet 自带了一份 Lua 5.2.3 的源代码。并在官方版本的基础上�
 
 注：skynet 需要 Lua 5.2 版，不支持 Lua 5.1 以及 LuaJIT 。
 
+如果你在编译 lua 的过程中遇到问题，请仔细阅读：http://www.lua.org/manual/5.2/readme.html
+
 Windows
 =====
 skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[3]。
