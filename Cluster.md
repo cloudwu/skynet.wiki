@@ -85,7 +85,6 @@ end)
 
 2. 可以通过 cluster.proxy(nodename, service) 生成一个本地代理。之后，就可以像访问一个本地服务一样，和这个远程服务通讯。不过还是要遵循 cluster 的要求：远程服务必须使用请求回应模式（不可以没有返回值）；必须使用 lua 协议。
 
-3. cluser.ncall(servicename, ...) 是对 cluster.proxy 的封装。servicename 必须是用 . 分割的字符串。形如 nodename.localservice 。cluster 模块会帮你拆分这个字符串，变成节点名和本地服务名的组合，并使用 proxy 生成代理（加以 cache ）。
 
 
 
