@@ -27,7 +27,13 @@ slave 的组网机制也限制了这一点。如果一个 slave 意外退出网�
 local harbor = require "skynet.harbor"
 ```
 
-引入 harbor 模块后，可以用 harbor.link 来监控一个 slave 是否断开。这次调用将阻塞到特定 harbor id 的 slave 节点断开才返回。而 harbor.connect 则相反，它会阻塞到特定 harbor id 的 slave 节点接入为止。
+* `harbor.link(id)` 用来监控一个 slave 是否断开。如果 harbor id 对应的 slave 正常，这个 api 将阻塞。当 slave 断开时，会立刻返回。
+
+* `harbor.connect(id)` 和 harbor.link 相反。如果 harbor id 对应的 slave 没有连接，这个 api 将阻塞，一直到它连上来才返回。
+
+* `harbor.queryname(name)` 可以用来查询全局名字或本地名字对应的服务地址。它是一个阻塞调用。
+
+* `harbor.globalname(name, handle)` 注册一个全局名字。如果 handle 为空，则注册自己。skynet.name 和 skynet.register 是用其实现的。
 
 你可以利用这组 api 来解决做一次跨节点远程调用，因为节点断开而无非收到回应的问题。
 
@@ -36,4 +42,50 @@ local harbor = require "skynet.harbor"
 cluster 模式
 =====
 
-待续
+skynet 提供了更具弹性的集群方案。它可以和 master/slave 共存。也就是说，你可以部署多组 master/slave 网络，然后再用 cluster 将它们联系起来。当然，比较简单的结构是，每个集群中每个节点都配置为单节点模式（将 harbor id 设置为 0）。
+
+要使用它之前，你需要编写一个 cluster 配置文件，配置集群内所有节点的名字和对应的监听端口。并将这个文件事先部署到所有节点，并写在 [[Config]] 中。这个配置文件的范例见 examples/clustername.lua ：
+```lua
+db = "127.0.0.1:2528"
+```
+
+这表示，集群中定义有一台叫做 db 的节点，通讯端口为 127.0.0.1:2528 。
+
+接下来，你需要在 db 的启动脚本里写上 `cluster.open "db"` 。示例见 examples/cluster1.lua 。
+```lua
+local skynet = require "skynet"
+local cluster = require "cluster"
+
+skynet.start(function()
+	local sdb = skynet.newservice("simpledb")
+	skynet.name(".simpledb", sdb)
+	print(skynet.call(".simpledb", "lua", "SET", "a", "foobar"))
+	print(skynet.call(".simpledb", "lua", "GET", "a"))
+	cluster.open "db"
+end)
+```
+它启动了 simpledb 这个服务，并起了一个本地名字 .simpledb ，然后打开了 db 节点的监听端口。
+
+在 examples/cluster2.lua 中示范了如何调用 db 上的 .simpledb 服务。（ .simpledb 原本是一个本地服务，但通过 cluster 接口，其它节点也可以访问到它。）
+```lua
+local skynet = require "skynet"
+local cluster = require "cluster"
+
+skynet.start(function()
+	local proxy = cluster.proxy("db", ".simpledb")
+	print(skynet.call(proxy, "lua", "GET", "a"))
+	print(cluster.ncall("db.simpledb","GET", "a"))
+	print(cluster.call("db", ".simpledb", "GET", "a"))
+end)
+```
+
+有两种方式可以访问到 db.simpledb ：
+
+1. 可以通过 cluster.call(nodename, service, ...) 提起请求。这里 nodename 就是在配置表中给出的节点名。service 可以是一个字符串，或者直接是一个数字地址（如果你能从其它渠道获得地址的话）。当 service 是一个字符串时，只需要是那个节点可以见到的服务别名，可以是全局名或本地名。但更推荐是 . 开头的本地名，因为使用 cluster 模式时，似乎没有特别的理由还需要在那个节点上使用 master/slave 的架构（全局名也就没有特别的意义）。
+
+2. 可以通过 cluster.proxy(nodename, service) 生成一个本地代理。之后，就可以像访问一个本地服务一样，和这个远程服务通讯。不过还是要遵循 cluster 的要求：远程服务必须使用请求回应模式（不可以没有返回值）；必须使用 lua 协议。
+
+3. cluser.ncall(servicename, ...) 是对 cluster.proxy 的封装。servicename 必须是用 . 分割的字符串。形如 nodename.localservice 。cluster 模块会帮你拆分这个字符串，变成节点名和本地服务名的组合，并使用 proxy 生成代理（加以 cache ）。
+
+
+
