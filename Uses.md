@@ -6,3 +6,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [message center](secret project)
 
+* [a talkbox build with skynet](https://github.com/forthxu/talkbox)
+
