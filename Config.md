@@ -32,7 +32,7 @@ cpath = root.."cservice/?.so"
 * **address** 当前 skynet 节点的地址和端口，方便其它节点和它组网。注：即使你只使用一个节点，也需要开启控制中心，并额外配置这个节点的地址和端口。
 * **harbor** 可以是 1-255 间的任意整数。一个 skynet 网络最多支持 255 个节点。每个节点有必须有一个唯一的编号。
 * 如果 harbor 为 0 ，skynet 工作在单节点模式下。此时 **master** 和 **address** 以及 **standalone** 都不必设置。
-* **start** 这是 bootstrap 最后一个环节将启动的 lua 服务，也就是你定制的 skynet 节点的主程序。默认为 main ，即启动 main.lua 这个脚本。
+* **start** 这是 bootstrap 最后一个环节将启动的 lua 服务，也就是你定制的 skynet 节点的主程序。默认为 main ，即启动 main.lua 这个脚本。这个 lua 服务的路径由下面的 luaservice 指定。
 
 lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 
@@ -54,4 +54,3 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 thread=$SKYNET_THREAD
 ```
 这样，在 skynet 启动时，就会用 `SKYNET_THREAD` 这个环境变量的值替换掉 config 中的 `@SKYNET_THREAD` 了。
-
