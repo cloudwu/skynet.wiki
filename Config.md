@@ -42,7 +42,8 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
  * **LUA_CPATH** config 文件中配置的 lua_cpath 。
  * **LUA_PRELOAD** config 文件中配置的 preload 。
  * **LUA_SERVICE** config 文件中配置的 luaservice 。
-* **luaservice** lua 服务代码所在的位置。可以配置多项，以 ; 分割。如果 lua 服务以一个目录而不是单个文件提供，最终找到的路径还会被添加到 package.path 中。
+* **luaservice** lua 服务代码所在的位置。可以配置多项，以 ; 分割。
+如果在创建 lua 服务时，以一个目录而不是单个文件提供，最终找到的路径还会被添加到 package.path 中。比如，在编写 lua 服务时，有时候会希望把该服务用到的库也放到同一个目录下。
 * **lua_path** 将添加到 package.path 中的路径，供 require 调用。
 * **lua_cpath** 将添加到 package.cpath 中的路径，供 require 调用。
 * **preload** 在设置完 package 中的路径后，加载 lua 服务代码前，loader 会尝试先运行一个 preload 制定的脚本，默认为空。
