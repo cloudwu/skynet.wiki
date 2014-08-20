@@ -29,11 +29,11 @@ socket api 中有两个不同的写操作。对应 skynet 为每个 socket 设�
 对于服务器，通常我们需要监听一个端口，并转发某个接入连接的处理权。那么可以用如下 API ：
 
 * **socket.listen(address, port)** 监听一个端口，返回一个 id ，供 start 使用。
-* **socket.start(id , accept) ** accept 是一个函数。每当一个监听的 id 对应的 socket 上有连接接入的时候，都会调用 accept 函数。这个函数会得到接入连接的 id 以及 ip 地址。你可以做后续操作。
+* **socket.start(id , accept)** accept 是一个函数。每当一个监听的 id 对应的 socket 上有连接接入的时候，都会调用 accept 函数。这个函数会得到接入连接的 id 以及 ip 地址。你可以做后续操作。
 
 每当 accept 函数获得一个新的 socket id 后，并不会立即收到这个 socket 上的数据，也不能向这个 socket 写数据。这是因为，我们有时会希望把这个 socket 的操作权转让给别的服务去处理。
 
-socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可以把 id 这个数字通过消息发送给其它服务，其他服务也可以去操作它。任何一个服务需要调用 **socket.start(id)** 以获得 socket 的数据。注：skynet 框架是根据调用 start 这个 api 的位置来决定把对应 socket 上的数据转发到哪里去的。
+socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可以把 id 这个数字通过消息发送给其它服务，其他服务也可以去操作它。任何一个服务只有在调用 **socket.start(id)** 之后，才可以收到这个 socket 上的数据，或者向这个 socket 写数据。注：skynet 框架是根据调用 start 这个 api 的位置来决定把对应 socket 上的数据转发到哪里去的。
 
 * **socket.abandon(id)** 清除 socket id 在本服务内的数据结构，但并不关闭这个 socket 。这可以用于你把 id 发送给其它服务，以转交 socket 的控制权。
 
