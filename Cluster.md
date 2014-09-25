@@ -29,13 +29,15 @@ local harbor = require "skynet.harbor"
 
 * `harbor.link(id)` 用来监控一个 slave 是否断开。如果 harbor id 对应的 slave 正常，这个 api 将阻塞。当 slave 断开时，会立刻返回。
 
+* `harbor.linkmaster()` 用来在 salve 上监控和 master 的连接是否正常。这个 api 多用于用于异常时的安全退出（因为当 salve 和 master 断开后，没有手段可以恢复）。
+
 * `harbor.connect(id)` 和 harbor.link 相反。如果 harbor id 对应的 slave 没有连接，这个 api 将阻塞，一直到它连上来才返回。
 
 * `harbor.queryname(name)` 可以用来查询全局名字或本地名字对应的服务地址。它是一个阻塞调用。
 
 * `harbor.globalname(name, handle)` 注册一个全局名字。如果 handle 为空，则注册自己。skynet.name 和 skynet.register 是用其实现的。
 
-你可以利用这组 api 来解决做一次跨节点远程调用，因为节点断开而无非收到回应的问题。
+你可以利用这组 api 来解决做一次跨节点远程调用，因为节点断开而无非收到回应的问题。注意：link 和 linkmaster 都有一定的开销，所以最后在一个节点中只用少量服务调用它来监控组网状态。由它再来分发到业务层。
 
 对于 harbor id 不可复用的问题。你可以在 [[Config]] 中将 harbor 配置为引用一个系统环境变量。然后给 skynet 编写一个启动脚本，利用一个额外的程序去某个管理器中获得尚未使用过的 harbor id ，设入环境变量，再启动 skynet 进程。这些 skynet 没有给出现成的解决方案，需要你自己来实现。
 
