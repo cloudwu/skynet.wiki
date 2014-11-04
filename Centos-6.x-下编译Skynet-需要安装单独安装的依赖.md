@@ -1,4 +1,5 @@
 一、在jemalloc 中需要的Autoconfig
+
 **yum install autoconf**
 
 二、编译Lua时出现
@@ -12,4 +13,5 @@ lua.c:265: warning: assignment makes pointer from integer without a cast
 lua.c: In function ‘loadline’:
 lua.c:297: warning: implicit declaration of function ‘add_history’
 时应该安装
+
 **yum install libtermcap-devel ncurses-devel libevent-devel readline-devel**
