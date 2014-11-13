@@ -45,5 +45,30 @@ socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可�
 
 如果仅仅是了解 socket api 的基本用法，以及搭建一个简单的服务器。请参考 test/testsocket.lua 。
 
+### UDP (在 udp 分支上, 尚未合并入主干)
 
+skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议不需要阻塞读取。这是因为 udp 是不可靠协议，无法预期下一个读到的数据包是什么（协议允许乱序和丢包）。所以 skynet 的 udp 协议封装采用的是 callback 的方式。
 
+你可以用 `socket.udp` 这个 API 创建一个 udp handle ，并给它绑定一个 callback 函数。当这个 handle 收到 udp 消息时，callback 函数将被触发。
+
+**socket.udp(function(data, size, from), address, port) : id**
+
+* 第一个参数是一个 callback 函数，它会收到三个参数。data 是一个 C 指针，size 是一个整数，from 是一个表示消息来源的字符串用于返回这条消息（见 socket.sendto）。记住，使用完 data 指针后，要记得释放它。例如：skynet.tostring 可以将 data/size 转化为一个 lua 字符串并销毁掉 C 内存；skynet.unpack 会反序列化这块 C 内存并随后释放它；skynet.redirect 可以把消息转发走，留给下一个接收者负责释放。
+* 第二个参数是一个字符串表示绑定的 ip 地址。如果你不写，默认为 ipv4 的 0.0.0.0 。
+* 第三个参数是一个数字， 表示绑定的端口。如果不写或传 0 ，这表示仅创建一个 udp handle （用于发送），但不绑定固定端口。
+
+这个函数会返回一个 handle id 。
+
+**socket.udp_connect(id, address, port, callback)**
+
+你可以给一个 udp handle 设置一个默认的发送目的地址。当你用 socket.udp 创建出一个非监听状态的 handle 时，设置目的地址非常有用。因为你很难有别的方法获得一个有效的供 socket.sendto 使用的地址串。这里 callback 是可选项，通常你应该在 socket.udp 创建出 handle 时就设置好  callback 函数。但有时，handle 并不是当前 service 创建而是由别处创建出来的。这种情况，你可以用 socket.start 重设 handle 的所有权，并用这个函数设置 callback 函数。
+
+设置完默认的目的地址后，之后你就可以用 socket.write 来发送数据包。
+
+注：handle 只能属于一个 service ，当一个 handle 归属一个 service 时，skynet 框架将对应的网络消息转发给它。向一个 handle  发送网络数据包则不需要当前 service 拥有这个 handle 。
+
+**socket.sendto(id, from, data, size)**
+
+向一个网络地址发送一个数据包。第二个参数 from 即是一个网络地址，这是一个 string ，通常由 callback 函数生成，你无法自己构建一个地址串，但你可以把 callback 函数中得到的地址串保存起来以后使用。
+
+这个字符串可以用 **socket.udp_address(from) : address port** 转换为可读的 ip 地址和端口，用于记录。
