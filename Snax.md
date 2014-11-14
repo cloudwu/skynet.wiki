@@ -73,6 +73,10 @@ local snax = require "snax"
 
 如果你想让一个 snax 服务退出，调用 **snax.kill(obj, ...)** 即可。
 
+**snax.self()** 可以用来获取自己这个服务对象，它等价于 snax.bind(skynet.self(), SERVER_NAME)
+
+**snax.exit(...)** 可以退出，它等价于 snax.kill(snax.self(), ...) 。
+
 RPC 调用
 -------
 snax 服务中可以定义一组函数用于响应其它服务提出的请求，并给出（或不给出）回应。一个非 snax 服务也可以调用 snax 服务的远程方法。
