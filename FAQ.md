@@ -4,7 +4,7 @@
 
 * 编译 jemalloc 时出错怎么办？
 
-> jemalloc 是用 git submodule 模式引用，安装 git 确保 make 可以自动更新到 jemalloc 仓库。或自行下载 jemalloc 复制到对应目录。且编译 jemalloc 需要安装 autoconf 。如果还嫌麻烦，参考 platform.mk 里 macosx 的写法，定义宏来取消 jemalloc 。
+> jemalloc 是用 git submodule 模式引用，安装 git 确保 make 可以自动更新到 jemalloc 仓库。或自行下载 jemalloc 复制到对应目录 3rd/jemalloc 下。且编译 jemalloc 需要安装 autoconf 。如果还嫌麻烦，参考 platform.mk 里 macosx 的写法，定义宏来取消 jemalloc 。
 
 * 下载的 zip file 或 tar ball 解开后编译不了？
 
