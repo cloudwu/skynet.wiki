@@ -34,7 +34,7 @@ function handler.error(fd, msg)
 ```lua
 function handler.command(cmd, source, ...)
 ```
-如果你希望让服务处理一些 skynet 内部消息，可以注册 command 方法。收到 lua 协议的 skynet 消息，会调用这个方法。cmd 是消息的第一个值，通常约定为一个字符串，指名是什么指令。source 是消息的来源地址。这个方法的返回值，会通过 `skynet.ret`/`skynet.pack` 返回给来源服务。
+如果你希望让服务处理一些 skynet 内部消息，可以注册 command 方法。收到 lua 协议的 skynet 消息，会调用这个方法。cmd 是消息的第一个值，通常约定为一个字符串，指明是什么指令。source 是消息的来源地址。这个方法的返回值，会通过 `skynet.ret`/`skynet.pack` 返回给来源服务。
 
 open 和 close 这两个指令是保留的。它用于 gate 打开监听端口，和关闭监听端口。
 
