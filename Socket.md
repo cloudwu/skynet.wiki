@@ -37,7 +37,7 @@ socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可�
 
 * **socket.abandon(id)** 清除 socket id 在本服务内的数据结构，但并不关闭这个 socket 。这可以用于你把 id 发送给其它服务，以转交 socket 的控制权。
 
-### UDP (在 udp 分支上, 尚未合并入主干)
+### UDP
 
 skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议不需要阻塞读取。这是因为 udp 是不可靠协议，无法预期下一个读到的数据包是什么（协议允许乱序和丢包）。所以 skynet 的 udp 协议封装采用的是 callback 的方式。
 
