@@ -17,6 +17,7 @@
  * 运行 lua examples/client.lua 出错？
 
  > 确保你使用的是 Lua 5.2 以上版本。
+ > 或者使用 ./3rd/lua/lua examples/client.lua 运行客户端。
 
  * 在 skynet.lua 中，require "skynet.core" 引用的库为什么找不到对应的代码？
 
