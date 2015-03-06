@@ -38,13 +38,13 @@ end
 
 local function func1()
   -- step 2
-  locker(func2)
+  cs(func2)
   -- step 4
 end
 
 function CMD.foobar()
   -- step 1
-  locker(func1)  -- push func1 into locker
+  cs(func1)  -- push func1 into critical section
   -- step 5
 end
 ```
