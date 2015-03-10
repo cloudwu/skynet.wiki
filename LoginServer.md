@@ -77,9 +77,9 @@ function server.login_handler(server, uid, secret)
 一般你还希望这个登陆服务器可以接受一些 skynet 内部控制指令，比如让登陆点可以通知玩家下线了，动态注册新的登陆点等等操作。所以你可以定义这个函数来接收 skynet 内部传递过来的 lua 协议的消息：
 
 ```lua
-function server.command_handler(command, source, ...)
+function server.command_handler(command, ...)
 ```
-command 是第一个参数，通常约定为指令类型。source 是发送来源地址，通常可以忽略掉。这个函数的返回值会作为回应返回给请求方。
+command 是第一个参数，通常约定为指令类型。这个函数的返回值会作为回应返回给请求方。
 
 你可以把登陆服务器做为一个单独的 skynet 进程使用，并用 cluster 模块和其它 skynet 进程做集群间通讯；也可以启动在一个 skynet 节点中。在附带的例子 examples/login/logind.lua 中，使用的后一种形式。
 
