@@ -57,3 +57,8 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 thread=$SKYNET_THREAD
 ```
 这样，在 skynet 启动时，就会用 `SKYNET_THREAD` 这个环境变量的值替换掉 config 中的 `$SKYNET_THREAD` 了。
+
+后台模式
+=======
+
+**daemon** 配置 daemon = "./skynet.pid" 可以以后台模式启动 skynet 。注意，同时请配置 logger 项输出 log 。
