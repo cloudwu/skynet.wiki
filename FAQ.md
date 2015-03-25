@@ -1,6 +1,6 @@
  * 编译 lua 时，因为找不到 readline/readline.h 等出错怎么办？
 
- > 仔细阅读 http://www.lua.org/manual/5.2/readme.html ，然后确保你安装了 readline 的开发库。
+ > 仔细阅读 http://www.lua.org/manual/5.3/readme.html ，然后确保你安装了 readline 的开发库。
 
  * 编译 jemalloc 时出错怎么办？
 
@@ -16,7 +16,7 @@
 
  * 运行 lua examples/client.lua 出错？
 
- > 确保你使用的是 Lua 5.2 以上版本。
+ > 确保你使用的是 Lua 5.3 以上版本。
 
  > 或者使用 ./3rd/lua/lua examples/client.lua 运行客户端。
 
