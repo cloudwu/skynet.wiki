@@ -91,3 +91,6 @@ local dns = require "dns"
 * dns.resolve(name, ipv6) : 查询 name 对应的 ip ，如果 ipv6 为 true 则查询 ipv6 地址，默认为 false 。如果查询失败将抛出异常，成功则返回 ip ，以及一张包含有所有 ip 的 table 。
 
 你可以阅读 test/testdns.lua 看看范例。同时，这个模块也可以作为在 skynet 中使用 udp 的范例。
+
+注意：这个模块并不 cache 查询结果。如果你需要在你的项目中大规模使用。建议单独编写一个 skynet 服务，调用这个模块去做 dns 查询，做好 cache （不必每次都去 dns 服务器查询）。另外，dns.resolve 也不处理超时。如果你有需要，可以在这个独立的服务中实现超时机制。
+
