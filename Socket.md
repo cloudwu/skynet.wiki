@@ -45,7 +45,7 @@ skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议�
 
 **socket.udp(function(data, size, from), address, port) : id**
 
-* 第一个参数是一个 callback 函数，它会收到三个参数。data 是一个 C 指针，size 是一个整数，from 是一个表示消息来源的字符串用于返回这条消息（见 socket.sendto）。记住，使用完 data 指针后，要记得释放它。例如：skynet.tostring 可以将 data/size 转化为一个 lua 字符串并销毁掉 C 内存；skynet.unpack 会反序列化这块 C 内存并随后释放它；skynet.redirect 可以把消息转发走，留给下一个接收者负责释放。
+* 第一个参数是一个 callback 函数，它会收到三个参数。data 是一个 C 指针，size 是一个整数，from 是一个表示消息来源的字符串用于返回这条消息（见 socket.sendto）。记住，使用完 data 指针后，要记得释放它。例如：skynet.packstring 可以将 data/size 转化为一个 lua 字符串并销毁掉 C 内存；如果使用 skynet.unpack 反序列化这块 C 内存，则需要接下来调用 skynet.trash 释放它；skynet.redirect 可以把消息转发走，留给下一个接收者负责释放。
 * 第二个参数是一个字符串表示绑定的 ip 地址。如果你不写，默认为 ipv4 的 0.0.0.0 。
 * 第三个参数是一个数字， 表示绑定的端口。如果不写或传 0 ，这表示仅创建一个 udp handle （用于发送），但不绑定固定端口。
 
@@ -93,4 +93,3 @@ local dns = require "dns"
 你可以阅读 test/testdns.lua 看看范例。同时，这个模块也可以作为在 skynet 中使用 udp 的范例。
 
 注意：这个模块并不 cache 查询结果。如果你需要在你的项目中大规模使用。建议单独编写一个 skynet 服务，调用这个模块去做 dns 查询，做好 cache （不必每次都去 dns 服务器查询）。另外，dns.resolve 也不处理超时。如果你有需要，可以在这个独立的服务中实现超时机制。
-
