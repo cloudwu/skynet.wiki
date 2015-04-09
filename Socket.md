@@ -45,7 +45,7 @@ skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议�
 
 **socket.udp(function(data, size, from), address, port) : id**
 
-* 第一个参数是一个 callback 函数，它会收到三个参数。data 是一个 C 指针，size 是一个整数，from 是一个表示消息来源的字符串用于返回这条消息（见 socket.sendto）。记住，使用完 data 指针后，要记得释放它。例如：skynet.packstring 可以将 data/size 转化为一个 lua 字符串并销毁掉 C 内存；如果使用 skynet.unpack 反序列化这块 C 内存，则需要接下来调用 skynet.trash 释放它；skynet.redirect 可以把消息转发走，留给下一个接收者负责释放。
+* 第一个参数是一个 callback 函数，它会收到三个参数。data 是一个 C 指针，size 是一个整数，from 是一个表示消息来源的字符串用于返回这条消息（见 socket.sendto）。记住，使用完 data 指针后，要记得释放它。例如在调用完 skynet.tostring 将 data/size 转化为一个 lua 字符串，或使用 skynet.unpack 反序列化这块 C 内存后，则需要接下来调用 skynet.trash 释放它；skynet.redirect 可以把消息转发走，留给下一个接收者负责释放。
 * 第二个参数是一个字符串表示绑定的 ip 地址。如果你不写，默认为 ipv4 的 0.0.0.0 。
 * 第三个参数是一个数字， 表示绑定的端口。如果不写或传 0 ，这表示仅创建一个 udp handle （用于发送），但不绑定固定端口。
 
