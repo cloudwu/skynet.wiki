@@ -59,9 +59,9 @@ skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议�
 
 注：handle 只能属于一个 service ，当一个 handle 归属一个 service 时，skynet 框架将对应的网络消息转发给它。向一个 handle  发送网络数据包则不需要当前 service 拥有这个 handle 。
 
-**socket.sendto(id, from, data, size)**
+**socket.sendto(id, from, data)**
 
-向一个网络地址发送一个数据包。第二个参数 from 即是一个网络地址，这是一个 string ，通常由 callback 函数生成，你无法自己构建一个地址串，但你可以把 callback 函数中得到的地址串保存起来以后使用。
+向一个网络地址发送一个数据包。第二个参数 from 即是一个网络地址，这是一个 string ，通常由 callback 函数生成，你无法自己构建一个地址串，但你可以把 callback 函数中得到的地址串保存起来以后使用。发送的内容是一个字符串 data 。
 
 这个字符串可以用 **socket.udp_address(from) : address port** 转换为可读的 ip 地址和端口，用于记录。
 
