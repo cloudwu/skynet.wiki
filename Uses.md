@@ -11,3 +11,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [陌陌弹珠](http://www.immomogame.com/xqqn)
 
 * [战神黎明](http://www.9game.cn/zslm/)
+
+* [某小型多人角色扮演游戏服务器](https://github.com/jintiao/some-mmorpg)
