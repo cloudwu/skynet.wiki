@@ -31,7 +31,7 @@ Welcome to skynet console
 * exit address 让一个 lua 服务退出。
 * kill address 强制中止一个 lua 服务。
 * info address 让一个 lua 服务汇报自己的内部信息，参见 [[Profile]] 。
-* signal address sig 向服务发送一个信号，sig 默认为 0 。当一个服务陷入死循环时，默认信号会打断正在执行的 lua 字节码，并抛出 error 显示调用栈。这是针对 endless loop 的 log 的有效调试方法。
+* signal address sig 向服务发送一个信号，sig 默认为 0 。当一个服务陷入死循环时，默认信号会打断正在执行的 lua 字节码，并抛出 error 显示调用栈。这是针对 endless loop 的 log 的有效调试方法。注：这里的信号并非系统信号。
 * task address 显示一个服务中所有被挂起的请求的调用栈。
 * debug address 针对一个 lua 服务启动内置的单步调试器。http://blog.codingnow.com/2015/02/skynet_debugger.html
 * logon/logoff address 记录一个服务所有的输入消息到文件。需要在 [[Config]] 里配置 logpath 。
