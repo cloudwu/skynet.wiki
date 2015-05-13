@@ -23,6 +23,23 @@ local skynet = require "skynet"
 
 5. **size** ：消息的长度。通常和 **message** 一起结合起来使用。
 
+另外，有部分 API 只在搭建框架时用到，普通服务并不会使用。所以这些 API 被抽离出来放在 skynet.manager 模块中。需要使用时，需要先调用：
+```lua
+require "skynet.manager"
+```
+为了兼容老代码，skynet.manager 共享 skynet 名字空间。require 这个模块后，这些额外的 API 依旧放在 skynet 下。而 `require "skynet.manager"` 的返回值同样是 skynet 名字空间。
+
+这些额外的 API 列在下方，具体的解释放在后续的文字中：
+
+* `skynet.launch` 启动一个 C 服务。
+* `skynet.kill` 强行杀掉一个服务。
+* `skynet.abort` 退出 skynet 进程。
+* `skynet.register` 给自身注册一个名字。
+* `skynet.name` 为一个服务命名。
+* `skynet.forward_type` 将本服务实现为消息转发器，对一类消息进行转发。
+* `skynet.filter` 过滤消息再处理。
+* `skynet.monitor` 给当前 skynet 进程设置一个全局的服务监控。
+
 服务地址
 ========
 每个服务都有一个 32bit 的数字地址，这个地址的高 8bit 表明了它所属的节点。
