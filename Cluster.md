@@ -37,7 +37,7 @@ local harbor = require "skynet.harbor"
 
 * `harbor.globalname(name, handle)` 注册一个全局名字。如果 handle 为空，则注册自己。skynet.name 和 skynet.register 是用其实现的。
 
-你可以利用这组 api 来解决做一次跨节点远程调用，因为节点断开而无非收到回应的问题。注意：link 和 linkmaster 都有一定的开销，所以最后在一个节点中只用少量服务调用它来监控组网状态。由它再来分发到业务层。
+你可以利用这组 api 来解决做一次跨节点远程调用，因为节点断开而无法收到回应的问题。注意：link 和 linkmaster 都有一定的开销，所以最好在一个节点中只用少量服务调用它来监控组网状态。由它再来分发到业务层。
 
 对于 harbor id 不可复用的问题。你可以在 [[Config]] 中将 harbor 配置为引用一个系统环境变量。然后给 skynet 编写一个启动脚本，利用一个额外的程序去某个管理器中获得尚未使用过的 harbor id ，设入环境变量，再启动 skynet 进程。这些 skynet 没有给出现成的解决方案，需要你自己来实现。
 
