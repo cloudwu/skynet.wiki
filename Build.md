@@ -47,6 +47,8 @@ skynet 自带了一份 Lua 5.3 的源代码。并在官方版本的基础上做�
 
 这是因为，skynet 框架有可能启动大量的 lua 虚拟机。而大量的 Lua 虚拟机中运行的是相同的代码。skynet 带的修改版 Lua 实现会尽量共享相同的 Lua 函数原型以节约内存、提供初始化 Lua 虚拟机的速度。其副作用是，通过 loadfile `luaL_loadfile` 等加载过的 lua 文件，不会再次从文件系统加载（但你可以通过 code cache 接口重置）。
 
+另外，为了方便调试，skynet 给 lua vm 打了个补丁，可以在 lua 代码陷入死循环后，也可以从外部使其跳出[3]。
+
 如果你不喜欢这个设计，也可以链接自己的 Lua 库。方法是改写 Makefile 中的 `LUA_LIB` 以及 `LUA_INC` 变量。
 
 注：skynet 需要 Lua 5.3 版，不支持 Lua 5.1 以及 LuaJIT 。
@@ -55,10 +57,11 @@ skynet 自带了一份 Lua 5.3 的源代码。并在官方版本的基础上做�
 
 Windows
 =====
-skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[3]。
+skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[4]。
 
 如有这方面的需要，请自行联系 [[Community]] 。
 
 [1]: https://github.com/cloudwu/skynet/releases
 [2]: https://github.com/jemalloc/jemalloc
-[3]: https://github.com/peimin/skynet-windows
+[3]: http://blog.codingnow.com/2015/03/skynet_signal.html
+[4]: https://github.com/peimin/skynet-windows
