@@ -22,7 +22,7 @@ skynet 对 malloc api 做了 hook ，用来统计 skynet 内部服务分别占�
 
 而在 MacOSX 下，这种 hook 手段是不成立的。需要额外编写 memory zone ，这将引入更多复杂的问题，所以直接在编译时就关闭了 jemaloc 。如果你在 linux 下也不想使用 jemalloc 以及 skynet 自带的服务内存统计模块，那么可以参考 platform.mk 中针对 macosx 的写法关闭它们。
 
-注意：编译 jemmaloc 需要先安装 autoconf 工具。
+注意：编译 jemalloc 需要先安装 autoconf 工具。
 
 如果你是通过 git clone 得到的 skynet 的源代码，那么你应该已经安装了 git 。Makefile 里编写的规则会自动下载 jemalloc 的代码；如果你是直接下载的 skynet 源码包，就有可能无法自动工作。那么你可能需要手工把 jemalloc 下载到 3rd 目录下，或在 skynet 源码服务下运行 git init 将其初始化为一个 git 仓库，让 git submodule 可以正常工作。
 
@@ -43,15 +43,15 @@ make linux
 关于 lua
 ====
 
-skynet 自带了一份 Lua 5.2.3 的源代码。并在官方版本的基础上做了一点小修改。
+skynet 自带了一份 Lua 5.3 的源代码。并在官方版本的基础上做了一点小修改。
 
 这是因为，skynet 框架有可能启动大量的 lua 虚拟机。而大量的 Lua 虚拟机中运行的是相同的代码。skynet 带的修改版 Lua 实现会尽量共享相同的 Lua 函数原型以节约内存、提供初始化 Lua 虚拟机的速度。其副作用是，通过 loadfile `luaL_loadfile` 等加载过的 lua 文件，不会再次从文件系统加载（但你可以通过 code cache 接口重置）。
 
 如果你不喜欢这个设计，也可以链接自己的 Lua 库。方法是改写 Makefile 中的 `LUA_LIB` 以及 `LUA_INC` 变量。
 
-注：skynet 需要 Lua 5.2 版，不支持 Lua 5.1 以及 LuaJIT 。
+注：skynet 需要 Lua 5.3 版，不支持 Lua 5.1 以及 LuaJIT 。
 
-如果你在编译 lua 的过程中遇到问题，请仔细阅读：http://www.lua.org/manual/5.2/readme.html
+如果你在编译 lua 的过程中遇到问题，请仔细阅读：http://www.lua.org/manual/5.3/readme.html
 
 Windows
 =====
