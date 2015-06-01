@@ -12,6 +12,8 @@ Welcome to skynet console
 ```
 表示连接成功。
 
+注：由于 skynet 使用自己的 IO 库，所以很难把 libreadline 接入（不能在 readline 的 hook 中 yield）。如果你希望在控制台中使用 readline 的 history 等特性，可以自己使用 rlwrap 。
+
 这时，你可以输入调试指令，输入 help 可以列出目前支持的所有指令。这份文档可能落后于实际版本，所以应以 help 列出的指令为准。
 
 命令的一般格式是 命令 地址 ，有些命令不带地址，会针对所有的服务。当输入地址时，可以使用 :01000001 这样的格式指代一个服务地址：由冒号开头的 8 位 16 进制数字，也可以省略前面两个数字的 harbor id 以及接下来的连续 0 ，比如 :01000001 可以简写为 1 。所有活动的服务可以输入 list 列出。
@@ -36,7 +38,6 @@ Welcome to skynet console
 * debug address 针对一个 lua 服务启动内置的单步调试器。http://blog.codingnow.com/2015/02/skynet_debugger.html
 * logon/logoff address 记录一个服务所有的输入消息到文件。需要在 [[Config]] 里配置 logpath 。
 * inject address script 将 script 名字对应的脚本插入到指定服务中运行（通常可用于热更新补丁）。
-
 
 
 
