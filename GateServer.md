@@ -96,3 +96,5 @@ skynet.call(gate, "lua", "open", {
 	nodelay = true,     -- 给外部连接设置  TCP_NODELAY 属性
 })
 ```
+
+注: 这个模板不可以和 [[Socket]] 库一起使用。因为这个模板接管了 socket 类的消息。
