@@ -26,11 +26,6 @@ skynet 对 malloc api 做了 hook ，用来统计 skynet 内部服务分别占�
 
 如果你是通过 git clone 得到的 skynet 的源代码，那么你应该已经安装了 git 。Makefile 里编写的规则会自动下载 jemalloc 的代码；如果你是直接下载的 skynet 源码包，就有可能无法自动工作。那么你可能需要手工把 jemalloc 下载到 3rd 目录下，或在 skynet 源码服务下运行 git init 将其初始化为一个 git 仓库，让 git submodule 可以正常工作。
 
-对于其它平台，例如 linux ，你也可以关闭 malloc hook ，并不使用 jemalloc 。（这样可以回避编译 jemalloc 的难题）
-```
-make linux MALLOC_STATICLIB= SKYNET_DEFINES=-DNOUSE_JEMALLOC
-```
-
 编译
 ====
 ```
@@ -44,6 +39,11 @@ make linux
 通常，skynet 会作为一个框架在你的项目中使用，推荐你把 skynet 作为一个 submodule 引入。你可以在你的 Makefile 文件中调用 GNU Make 编译它。你可以把平台设置在 PLAT 这个环境变量中。
 
 默认状态下，skynet 执行文件会被编译输出到 skynet 目录下。你很可能希望自定义输出位置，通过修改 `SKYNET_BUILD_PATH` 变量可以改变它。
+
+如果你编译 jemalloc 有困难，可以考虑这样设置宏来避免编译它：
+```
+make linux MALLOC_STATICLIB= SKYNET_DEFINES=-DNOUSE_JEMALLOC
+```
 
 关于 lua
 ====
