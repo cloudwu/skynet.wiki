@@ -65,7 +65,7 @@ Windows
 skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[4]。
 
 sanikoyes 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习使用，请勿用于工作环境，地址在：
-https://github.com/sanikoyes/skynet/tree/windows
+https://github.com/sanikoyes/skynet/tree/vs2013
 
 如有这方面的需要，请自行联系 [[Community]] 。
 
