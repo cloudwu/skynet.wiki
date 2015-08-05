@@ -24,7 +24,7 @@ local channel = sc.channel {
 接下来，我们就可以工作在模式 1 下了:
 
 ```lua
-local resp = channel:request(req , response)
+local resp = channel:request(req [, response[, padding]])
 ```
 这里，req 是一个字符串，即请求包。response 是一个 function ，用来收取回应包。返回值是一个字符串，是由 response 函数返回的回应包的内容（可以是任意类型）。response 函数需要定义成这个样子：
 
@@ -81,6 +81,16 @@ local resp = channel:response(dispatch)
 
 local resp = channel:request(req, dispatch)
 ```
+
+----
+
+request 还有第三个参数 padding ，这是用来将体积巨大的消息拆分成多个包发出用的（如果你的协议支持）。padding 需求是一个 table ，里面有若干字符串。如果提供了 padding 参数，socket channel 将连同 req 以及 padding 数组里的字符串，利用 [[Socket]] 的低优先级通道发出（使用 socket.lwrite）。
+
+这种用法下的 response 函数，应该多返回一个 padding 值。即，对于模式一返回 succ:boolean  data:string  padding:boolean 三个周；对于模式二，返回 session:number succ:boolean data:string padding:boolean 四个值。
+
+padding 表明了后续是否还有该长消息的后续部分。
+
+如果回应消息是由多个短小的消息合成。channl:request 将返回一个 table ，里面有所有短消息的内容，由调用者来连接这些短消息。
 
 ----
 
