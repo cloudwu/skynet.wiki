@@ -48,6 +48,11 @@ function handler.message(fd, msg, sz)
 ```
 当一个完整的包被切分好后，message 方法被调用。这里 msg 是一个 C 指针、sz 是一个数字，表示包的长度（C 指针指向的内存块的长度）。注意：这个 C 指针需要在处理完毕后调用 C 方法 `skynet_free` 释放。（通常建议直接用封装好的库 `netpack.tostring` 来做这些底层的数据处理）；或是通过 skynet.redirect 转发给别的 skynet 服务处理。
 
+```lua
+function handler.warning(fd, size)
+```
+当 fd 上待发送的数据累积超过 1M 字节后，将回调这个方法。你也可以忽略这个消息。
+
 在这些方法中，还可以调用 gateserver 模块的方法如下：
 ```lua
 gateserver.openclient(fd)   -- 允许 fd 接收消息
