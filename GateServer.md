@@ -82,8 +82,6 @@ local netpack = require "netpack"
 可以加载这个库。
 
 * `netpack.pack(msg, [sz])` 把一个字符串（或一个 C 指针加一个长度）打包成带 2 字节包头的数据块。这个 api 返回一个lightuserdata 和一个  number 。你可以直接送到 socket.write 发送（socket.write 负责最终释放内存）。
-* `netpack.pack_string(msg, [sz])` 同 netpack.pack ，区别在于返回值是一个字符串。如果你在按通讯协议打包后，并不直接发送走，就需要使用这个 api 。由于它使用 lua string 保存结果，不会产生内存泄露。
-* `netpack.pack_padding(padding, msg, [sz])` 同 `netpack.pack_string` ，但可以在第一个参数给出一个字符串，追加在消息的末尾。
 * `netpack.tostring(msg, sz)` 把 handler.message 方法收到的 msg,sz 转换成一个 lua string，并释放 msg 占用的 C 内存。
 
 netpack 还有一些内部 api 用于 gate server 的实现。
