@@ -76,7 +76,6 @@ local cluster = require "cluster"
 skynet.start(function()
 	local proxy = cluster.proxy("db", ".simpledb")
 	print(skynet.call(proxy, "lua", "GET", "a"))
-	print(cluster.ncall("db.simpledb","GET", "a"))
 	print(cluster.call("db", ".simpledb", "GET", "a"))
 end)
 ```
@@ -88,6 +87,17 @@ end)
 2. 可以通过 cluster.proxy(nodename, service) 生成一个本地代理。之后，就可以像访问一个本地服务一样，和这个远程服务通讯。不过还是要遵循 cluster 的要求：远程服务必须使用请求回应模式（不可以没有返回值）；必须使用 lua 协议。
 
 注意：你可以为同一个 skynet 进程（集群中的节点）配置多个通道。这种策略有时会更有效。因为一个通道仅由一条 TCP 连接保持通讯。如果你有高优先级的集群间调用需要处理，那么单独开一个通道可能更好些。
+
+远端名字服务
+=========
+
+你可以如上面一节所述的方式，给 skynet 的服务命名，然后使用字符串来替代数字地址。同时，cluster 还提供另一套命名方案。
+
+在本地进程内调用 `cluster.register(name [,addr])` 可以把 addr 注册为 cluster 可见的一个字符串名字 name 。如果不传 addr 表示把自身注册为 name 。
+
+远端可以通过调用 `cluster.query(db, name)` 查询到这个名字对应的数字地址。如果名字不存在，则抛出 error 。
+
+由于历史原因，这套命名方案和上一节的方案并存。但这节描述的方案更为推荐。因为这套命名体系仅在 cluster 的模块中存在，并不影响 skynet 底层的命名系统，更容易为日后扩展。而 skynet 底层的命名系统已不再推荐使用。
 
 Cluster 配置更新
 =========
