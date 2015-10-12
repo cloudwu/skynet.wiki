@@ -17,4 +17,18 @@ cache.clear()
 
 注意，codecache.clear() 仅仅只是创建一个新的 cache （ api 名字容易引起误会），而不释放内存。所以不要频繁调用。如果你需要你加载文件不受 cache 影响，正确的方式是自己读出代码文本，并用 loadstring 方式加载；而不是在加载前调用 codecache.clear 。
 
+```lua
+cache.mode(mode)
+```
+
+这个 API 可以修改 codecache 在当前服务中的工作模式。mode 可以是 "ON" "OFF" "EXIST" ，默认的 mode 为 "ON" 。
+
+* 当 mode 为 "ON" 的时候，当前服务 cache 一切加载 lua 代码文件的行为。
+* 当 mode 为 "OFF" 的时候，当前服务关闭任何重复利用 lua 代码文件的行为，即使在别的服务中曾经加载过同名文件。
+* 当 mode 为 "EXIST" 的时候，当前服务在加载曾经在其它服务或自己的服务加载过同名文件时，复用之前的拷贝。但对新加载的文件则不进行 cache 。
+
+当 api 参数为空时，返回当前的 mode 。
+
+注意：由于默认模式是打开状态，所以你第一次调用 cache.mode 的所在文件一定是被 cache 的。
+
 [1]: http://blog.codingnow.com/2014/03/lua_shared_proto.html
