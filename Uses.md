@@ -14,3 +14,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [某小型多人角色扮演游戏服务器](https://github.com/jintiao/some-mmorpg)
 * [metoo](https://github.com/fztcjjl/metoo)
+
+* [终极枪王](http://zjqw.4399sy.com/)
