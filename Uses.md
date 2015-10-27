@@ -18,3 +18,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [终极枪王](http://zjqw.4399sy.com/)
 
 * [逍遥西游](http://xyxy.immomogame.com/)
+* [美味战争](http://foodgame.61games.cn/)
+
