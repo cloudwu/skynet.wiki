@@ -17,7 +17,10 @@ local sharedata = require "sharedata"
 
 可以引入这个模块。
 
-* **sharedata.new(name, value)** 在当前节点内创建一个共享数据对象。value 可以是一张 lua table ，但不可以有环。且 key 必须是字符串和正整数。value 还可以是一段 lua 文本代码，这段代码需要把数据写到全局表中，而 sharedata 模块将解析这段代码，运行，最终取得它的全局环境。
+* **sharedata.new(name, value)** 在当前节点内创建一个共享数据对象。
+ * value 可以是一张 lua table ，但不可以有环。且 key 必须是字符串和正整数。
+ * value 还可以是一段 lua 文本代码，而 sharedata 模块将解析这段代码，把它封装到一个沙盒中运行，最终取得它返回的 table。如果它不返回 table ，则采用它的沙盒全局环境。
+ * 如果 value 是一个以 @ 开头的字符串，这个字符串会被解释为一个文件名。sharedata 模块将加载该文件名指定的文件。
 * **sharedata.update(name, value)** 更新当前节点的共享数据对象。
 * **sharedata.delete(name)** 删除当前节点的共享数据对象。
 * **sharedata.query(name)** 获取当前节点的共享数据对象。
