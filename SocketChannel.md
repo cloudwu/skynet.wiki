@@ -70,6 +70,10 @@ socket channel 在创建时，并不会立即建立连接。如果你什么都�
 
 ----
 
+由于对端有可能在任何时候断开连接, 所以任何一次 request 都有可能抛出 error 而失败，socket channel 将在下一次 request 时重新建立连接。注意：重连并不会重发过去发生 error 的请求，连接断开并不是隐藏在内部的。所以，如果有必要，你应该在请求失败时，业务层重新提出请求。
+
+----
+
 socket channel 也可用于仅发包而不接收回应。只需要在 request 调用时不填写 response 即可。
 
 channel:response 则可以用来单向接收一个包。
