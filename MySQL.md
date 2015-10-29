@@ -2,3 +2,5 @@
 
 主要文件为 [[lualib/mysql.lua | https://github.com/chfg007/skynet/blob/master/lualib/mysql.lua]]
 和 [[3rd/lua-mysqlaux | https://github.com/chfg007/skynet/tree/master/3rd/lua-mysqlaux]]
+
+local status, err = pcall(mysqldb:query,sqlstr) 记的捕获错误,有可能查询的时候链接已经断开.
