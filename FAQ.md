@@ -12,7 +12,7 @@
 
  * skynet 有 Windows 版么？
 
- > 不会有官方的 Windows 版，如果你希望在 Windows 下开发，请安装 Linux 虚拟机环境。非官方 Windows 版可以寻求社区支持，或自己做一个。
+ > 不会有官方的 Windows 版，如果你希望在 Windows 下开发，请安装 Linux 虚拟机环境。非官方 Windows 版可以寻求社区支持，或自己做一个。例如:[skynet-mingw](https://github.com/dpull/skynet-mingw) ,它的主要特点是没有修改skynet的源代码,仅通过修改编译选项进行了windows支持。
 
  * 运行 lua examples/client.lua 出错？
 
