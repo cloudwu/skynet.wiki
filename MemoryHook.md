@@ -6,4 +6,6 @@ skynet 实现了一个和 jemalloc 无关的 memory hook ，用来做服务占�
 
 通常我们不太需要这个统计，因为大部分服务是用 lua 编写的，可以通过 [[DebugConsole]] 向 lua 服务索要内存使用情况。它主要用于自己编写的 Lua C 扩展库的统计。统计接口被封装为一个叫作 memory 的库供 lua 调用。或者你可以直接启动 cmemory 这个 lua 服务来输出统计信息。
 
+注: 在 1.0 beta 之后，对于 lua 服务使用的默认分配器不再 hook 统计内存开销。它只统计 C 模块中的内存使用。如果你想修改这个行为，可以阅读 https://github.com/cloudwu/skynet/blob/master/skynet-src/malloc_hook.c
+
 参考： https://github.com/cloudwu/skynet/blob/master/service/cmemory.lua
