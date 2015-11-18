@@ -174,8 +174,6 @@ skynet 的内部时钟精度为 1/100 秒。
 
 `skynet.time()` 返回以秒为单位（精度为小数点后两位）的 UTC 时间。它时间上等价于：`skynet.now()/100 + skynet.starttime()`
 
-注: skynet 的时钟在进程启动完毕后, 就不再跟随系统时钟的调整而变化。如果你的任务和系统设置的真实时间相关，那么你应该自己实现一个时间服务，不断调整当前时间和 skynet.now 的基点差异，而不应该直接使用 skynet.starttime() 。
-
 `skynet.sleep(ti)` 将当前 coroutine 挂起 ti 个单位时间。一个单位是 1/100 秒。它是向框架注册一个定时器实现的。框架会在 ti 时间后，发送一个定时器消息来唤醒这个 coroutine 。这是一个阻塞 API 。它的返回值会告诉你是时间到了，还是被 `skynet.wakeup` 唤醒 （返回 "BREAK"）。
 
 `skynet.yield()` 相当于 `skynet.sleep(0)` 。交出当前服务对 CPU 的控制权。通常在你想做大量的操作，又没有机会调用阻塞 API 时，可以选择调用 yield 让系统跑的更平滑。
