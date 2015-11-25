@@ -91,4 +91,21 @@ end
 
 这个 httpd 模块最初是用于服务器内部管理，以及和其它平台对接。所以只提供了最简单的功能。如果是重度的业务要使用，可以考虑再其上做进一步的开发。
 
-http 客户端的库文档待补充。
+
+httpc
+=====
+skynet 提供了一个非常简单的 http 客户端模块。你可以用:
+
+`httpc.request(method, host, uri, recvheader, header, content)`
+
+来提交一个 http 请求，其中 
+* method 是 "GET" "POST" 等。
+* host 为目标机的地址
+* uri 为请求的 URI
+* recvheader 可以是 nil 或一张空表，用于接收回应的 http 协议头。
+* header 是自定义的 http 请求头。
+* content 为请求的内容。
+
+它返回状态码和内容。如果网络出错，则抛出 error 。
+
+另外，httpc 还提供了简单的 `httpc.get` 以及 `httpc.post` 的封装，具体可以参考源代码。
