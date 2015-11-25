@@ -103,9 +103,13 @@ skynet 提供了一个非常简单的 http 客户端模块。你可以用:
 * host 为目标机的地址
 * uri 为请求的 URI
 * recvheader 可以是 nil 或一张空表，用于接收回应的 http 协议头。
-* header 是自定义的 http 请求头。
+* header 是自定义的 http 请求头。注：如果 header 中没有给出 host ，那么将用前面的 host 参数自动补上。
 * content 为请求的内容。
 
 它返回状态码和内容。如果网络出错，则抛出 error 。
+
+`httpc.dns(server, port)`
+
+可以用来设置一个异步查询 dns 的服务器地址。如果你不给出地址，那么将从 `/etc/resolv.conf` 查找地址。如果你没有调用它设置异步 dns 查询，那么 skynet 将在网络底层做同步查询。这很有可能阻塞住整个 skynet 的网络消息处理（不仅仅阻塞单个 skynet 服务）。
 
 另外，httpc 还提供了简单的 `httpc.get` 以及 `httpc.post` 的封装，具体可以参考源代码。
