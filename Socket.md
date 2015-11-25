@@ -91,7 +91,6 @@ local dns = require "dns"
 
 * dns.server(ip, port) ： port 的默认值为 53 。如果不填写 ip 的话，将从 /etc/resolv.conf 中找到合适的 ip 。
 * dns.resolve(name, ipv6) : 查询 name 对应的 ip ，如果 ipv6 为 true 则查询 ipv6 地址，默认为 false 。如果查询失败将抛出异常，成功则返回 ip ，以及一张包含有所有 ip 的 table 。
+* dns.flush() : 默认情况下，模块会根据 TTL 值 cache 查询结果。在查询超时的情况下，也可能返回之前的结果。`dns.flush()` 可以用来清空 cache 。注意：cache 保存在调用者的服务中，并非针对整个 skynet 进程。所以，推荐写一个独立的 dns 查询服务统一处理 dns 查询。
 
 你可以阅读 test/testdns.lua 看看范例。同时，这个模块也可以作为在 skynet 中使用 udp 的范例。
-
-注意：这个模块并不 cache 查询结果。如果你需要在你的项目中大规模使用。建议单独编写一个 skynet 服务，调用这个模块去做 dns 查询，做好 cache （不必每次都去 dns 服务器查询）。另外，dns.resolve 也不处理超时。如果你有需要，可以在这个独立的服务中实现超时机制。
