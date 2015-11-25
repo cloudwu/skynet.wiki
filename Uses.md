@@ -19,4 +19,4 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [逍遥西游](http://xyxy.immomogame.com/)
 
-* [BattleBlocks] App Store(https://itunes.apple.com/us/app/battleblocks/id972352146?l=zh&ls=1&mt=8) Google play(https://play.google.com/store/apps/details?id=net.iapploft.games.battletetris)
+* [BattleBlocks] [App Store](https://itunes.apple.com/us/app/battleblocks/id972352146?l=zh&ls=1&mt=8) [Google play](https://play.google.com/store/apps/details?id=net.iapploft.games.battletetris)
