@@ -131,7 +131,7 @@ skynet 默认提供了一套对 lua 数据结构的序列化方案。即上一�
 
 `skynet.send` 是一条非阻塞 API ，发送完消息后，coroutine 会继续向下运行，这期间服务不会重入。
 
-`skynet.call(address, typename, ...)` 这条 API 则不同，它会在内部生成一个唯一 session ，并向 address 提起请求，并阻塞等待对 session 的回应（可以不由 address 回应）。当消息回应后，还会通过之前注册的 unpack 函数解包。表面上看起来，就是发起了一次 RPC ，并阻塞等待回应。
+`skynet.call(address, typename, ...)` 这条 API 则不同，它会在内部生成一个唯一 session ，并向 address 提起请求，并阻塞等待对 session 的回应（可以不由 address 回应）。当消息回应后，还会通过之前注册的 unpack 函数解包。表面上看起来，就是发起了一次 RPC ，并阻塞等待回应。call 不支持超时，如果有超时的需求，可以参考[这篇 blog](http://blog.codingnow.com/2015/10/timeout_skynetcall.html) 。
 
 尤其需要留意的是，`skynet.call` 仅仅阻塞住当前的 coroutine ，而没有阻塞整个服务。在等待回应期间，服务照样可以响应其他请求。所以，尤其要注意，**在 `skynet.call` 之前获得的服务内的状态，到返回后，很有可能改变**。
 
