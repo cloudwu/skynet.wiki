@@ -137,7 +137,7 @@ skynet 默认提供了一套对 lua 数据结构的序列化方案。即上一�
 
 还有三个 API 与之相关，但并非常规开发所需要：
 
-`skynet.redirect(address, source, typename, session, ...)` 它和 `skynet.send` 功能类似，但更细节一些。它可以指定发送地址（把消息源伪装成另一个服务），指定发送的消息的 session 。注：address 和 source 都必须是数字地址，不可以是别名。
+`skynet.redirect(address, source, typename, session, ...)` 它和 `skynet.send` 功能类似，但更细节一些。它可以指定发送地址（把消息源伪装成另一个服务），指定发送的消息的 session 。注：address 和 source 都必须是数字地址，不可以是别名。`skynet.redirect` 不会调用 pack ，所以这里的 ... 必须是一个编码过的字符串，或是 userdata 加一个长度。
 
 `skynet.genid()` 生成一个唯一 session 号。
 
