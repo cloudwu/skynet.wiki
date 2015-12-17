@@ -8,7 +8,9 @@ local coroutine = require "skynet.coroutine"
 ```
 
 该模块增加了一个 API ：
-`skynet.coroutine.isskynetcoroutine(co)` ，它可以判断一个 co 是否是由 `skynet.coroutine.create` 或 `skynet.coroutine.wrap` 创建出来的 coroutine 。co 的默认值为当前线程，即 `coroutine.running()`。
+`skynet.coroutine.thread(co)` ，它返回两个值，第一个是该 co 是由哪个 skynet thread 间接调用的。如果 co 就是一个 skynet thread ，那么这个值和 `coroutine.running()` 一致，且第二个返回值为 true ，否则第二个返回值为 false 。这第二个返回值可以用于判断一个 co 是否是由 `skynet.coroutine.create` 或 `skynet.coroutine.wrap` 创建出来的 coroutine 。
+
+这里的 co 的默认值为 `coroutine.running()`。
 
 限制
 ====
