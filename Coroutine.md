@@ -17,6 +17,8 @@ local coroutine = require "skynet.coroutine"
 
 你可以在不同的 skynet 线程（由 `skynet.fork` 创建，或由一条新的外部消息创建出的处理流程）中 resume 同一个 skynet coroutine 。但如果该 coroutine 是由 skynet 框架（通常是调用了 skynet 的阻塞 API）而不是 `skynet.coroutine.yield` 挂起的话，会被视为 normal 状态，resume 出错。
 
+注：对于挂起在 skynet 框架下的 coroutine ，skynet.coroutine.status 会返回 "blocked" 。
+
 
 
 
