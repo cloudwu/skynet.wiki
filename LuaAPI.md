@@ -37,7 +37,7 @@ require "skynet.manager"
 * `skynet.register` 给自身注册一个名字。
 * `skynet.name` 为一个服务命名。
 * `skynet.forward_type` 将本服务实现为消息转发器，对一类消息进行转发。
-* `skynet.filter` 过滤消息再处理。
+* `skynet.filter` 过滤消息再处理。（注：filter 可以将 type, msg, sz, session, source 五个参数先处理过再返回；且返回值可以多于 5 个，而多出的额外参数将以额外参数形式传给 type 对应的 unpack 函数。正常的 unpack 函数只接受 msg sz 两个参数，而通过  filter 处理后则可以有更多的参数。）
 * `skynet.monitor` 给当前 skynet 进程设置一个全局的服务监控。
 
 服务地址
