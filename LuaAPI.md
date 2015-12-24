@@ -99,7 +99,7 @@ unpack 函数接收一个 lightuserdata 和一个整数 。即上面提到的 me
 
 接下来你可以使用 skynet.dispatch 注册 text 类别的处理方法了。当然，直接在 `skynet.register_protocol` 时传入 dispatch 函数也可以。
 
-dispatch 函数会在收到每条类别对应的消息时被回调。消息先经过 unpack 函数，返回值被传入 dispatch 。每条消息的处理都工作在一个独立的 coroutine 中，看起来以多线程方式工作。但记住，在同一个 lua 虚拟机（同一个 lua 服务）中，永远不可能出现多线程并发的情况。你的 lua 脚本不需要考虑线程安全的问题，但每次有阻塞 api 调用时，脚本都可能发生重入，这点务必小心。[[CriticalSection]] 模块可以帮助你减少并发带来的复杂性。
+dispatch 函数会在收到每条类别对应的消息时被回调。消息先经过 unpack 函数，返回值被传入 dispatch 。每条消息的处理都工作在一个独立的 coroutine 中，看起来以多线程方式工作。但记住，在同一个 lua 虚拟机（同一个 lua 服务）中，永远不可能出现多线程并发的情况。**你的 lua 脚本不需要考虑线程安全的问题，但每次有阻塞 api 调用时，脚本都可能发生重入，这点务必小心。**[[CriticalSection]] 模块可以帮助你减少并发带来的复杂性。
 
 回应一个消息可以使用 `skynet.ret(message, size)` 。它会将 message size 对应的消息附上当前消息的 session ，以及 `skynet.PTYPE_RESPONSE` 这个类别，发送给当前消息的来源 source 。由于某些历史原因（早期的 skynet 默认消息类别是文本，而没有经过特殊编码），这个 API 被设计成传递一个 C 指针和长度，而不是经过当前消息的 pack 函数打包。或者你也可以省略 size 而传入一个字符串。
 
