@@ -64,7 +64,7 @@ Windows
 =====
 skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[4]。
 
-sanikoyes 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习使用，请勿用于工作环境，地址在：
+sanikoyes 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在：
 https://github.com/sanikoyes/skynet/tree/vs2013
 
 [dpull](https://github.com/dpull) 加入了使用 [mingw编译的windows版](https://github.com/dpull/skynet-mingw/)，主要供项目内策划修改配置表后自测用，最新编译结果： [![Build status](https://ci.appveyor.com/api/projects/status/9j45lldyxmfdau3r?svg=true)](https://ci.appveyor.com/project/dpull/skynet-mingw) 。
