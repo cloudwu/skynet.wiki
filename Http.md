@@ -113,3 +113,5 @@ skynet 提供了一个非常简单的 http 客户端模块。你可以用:
 可以用来设置一个异步查询 dns 的服务器地址。如果你不给出地址，那么将从 `/etc/resolv.conf` 查找地址。如果你没有调用它设置异步 dns 查询，那么 skynet 将在网络底层做同步查询。这很有可能阻塞住整个 skynet 的网络消息处理（不仅仅阻塞单个 skynet 服务）。
 
 另外，httpc 还提供了简单的 `httpc.get` 以及 `httpc.post` 的封装，具体可以参考源代码。
+
+如果有https的需求，可使用 [lua-webclient](http://github.com/dpull/lua-webclient) 它是libcurl multi interface的简单封装，支持单线程，非阻塞的大量http、https请求。
