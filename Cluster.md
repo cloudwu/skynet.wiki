@@ -7,7 +7,7 @@ master/slave 模式
 
 当单台机器的处理能力达到极限后，可以考虑通过内置的 master/slave 机制来扩展。具体的配置方法见 [[Config]] 。
 
-每个 skynet 进程都是一个 slave 节点。但其中一个 slave 节点可以通过配置 standalone 来多启动一个 cmaster 服务，用来协调 salve 组网。对于每个 slave 节点，都内置一个 harbor 服务用于和其它 slave 节点通讯。
+每个 skynet 进程都是一个 slave 节点。但其中一个 slave 节点可以通过配置 standalone 来多启动一个 cmaster 服务，用来协调 slave 组网。对于每个 slave 节点，都内置一个 harbor 服务用于和其它 slave 节点通讯。
 
 每个 skynet 服务都有一个全网唯一的地址，这个地址是一个 32bit 数字，其高 8bit 标识着它所属 slave 的号码。即 harbor id 。在 master/slave 网络中，id 为 0 是保留的。所以最多可以有 255 个 slave 节点。
 
@@ -29,7 +29,7 @@ local harbor = require "skynet.harbor"
 
 * `harbor.link(id)` 用来监控一个 slave 是否断开。如果 harbor id 对应的 slave 正常，这个 api 将阻塞。当 slave 断开时，会立刻返回。
 
-* `harbor.linkmaster()` 用来在 salve 上监控和 master 的连接是否正常。这个 api 多用于异常时的安全退出（因为当 salve 和 master 断开后，没有手段可以恢复）。
+* `harbor.linkmaster()` 用来在 slave 上监控和 master 的连接是否正常。这个 api 多用于异常时的安全退出（因为当 slave 和 master 断开后，没有手段可以恢复）。
 
 * `harbor.connect(id)` 和 harbor.link 相反。如果 harbor id 对应的 slave 没有连接，这个 api 将阻塞，一直到它连上来才返回。
 
