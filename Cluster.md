@@ -29,7 +29,7 @@ local harbor = require "skynet.harbor"
 
 * `harbor.link(id)` 用来监控一个 slave 是否断开。如果 harbor id 对应的 slave 正常，这个 api 将阻塞。当 slave 断开时，会立刻返回。
 
-* `harbor.linkmaster()` 用来在 salve 上监控和 master 的连接是否正常。这个 api 多用于用于异常时的安全退出（因为当 salve 和 master 断开后，没有手段可以恢复）。
+* `harbor.linkmaster()` 用来在 salve 上监控和 master 的连接是否正常。这个 api 多用于异常时的安全退出（因为当 salve 和 master 断开后，没有手段可以恢复）。
 
 * `harbor.connect(id)` 和 harbor.link 相反。如果 harbor id 对应的 slave 没有连接，这个 api 将阻塞，一直到它连上来才返回。
 
