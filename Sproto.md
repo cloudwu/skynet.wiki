@@ -9,7 +9,7 @@ sproto 是一套由 skynet 自身提供的协议，并没有特别推荐使用�
 RPC
 ====
 
-首先我们需要定义一个消息包的主体格式。它必须有一个叫 type 的字段，描述 RPC 时到底是哪一条消息。还需要有一个 session 字段来表示回应消息的对应关系。通常这两个字段都被定义成 integer 。
+首先我们需要定义一个消息包的主体格式。它必须有一个叫 type 的字段，描述 RPC 到底是哪一条消息。还需要有一个 session 字段来表示回应消息的对应关系。通常这两个字段都被定义成 integer 。
 
 ```
 .package {
@@ -41,7 +41,7 @@ local sender = host:attach(sp)  -- 这里的 sp 指向外发出的消息协议�
 ```
 attach 可以构造一个发送函数，用来将对外请求打包编码成可以被 dispatch 正确解码的数据包。
 
-这个 sender 函数接受三个参数（name, args, session）。name 是消息的字符串名、args 是一张保存用消息内容的 table ，而 session 是你提供的唯一识别号，用于让对方正确的回应。 当你的协议不规定不需要回应时，session 可以不给出。同样，args 也可以为空。
+这个 sender 函数接受三个参数（name, args, session）。name 是消息的字符串名、args 是一张保存用消息内容的 table ，而 session 是你提供的唯一识别号，用于让对方正确的回应。 当你的协议不规定需要回应时，session 可以不给出。同样，args 也可以为空。
 
 Sproto Loader
 =====
