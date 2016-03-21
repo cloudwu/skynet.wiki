@@ -101,3 +101,7 @@ skynet.call(gate, "lua", "open", {
 ```
 
 注: 这个模板不可以和 [[Socket]] 库一起使用。因为这个模板接管了 socket 类的消息。
+
+## 其它方案
+
+skynet 并不限制你怎样编写网关，比如你还可以使用这个模块：http://blog.codingnow.com/2016/03/skynet_tcp_package.html
