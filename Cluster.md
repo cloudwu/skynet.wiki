@@ -95,7 +95,7 @@ end)
 
 在本地进程内调用 `cluster.register(name [,addr])` 可以把 addr 注册为 cluster 可见的一个字符串名字 name 。如果不传 addr 表示把自身注册为 name 。
 
-远端可以通过调用 `cluster.query(db, name)` 查询到这个名字对应的数字地址。如果名字不存在，则抛出 error 。
+远端可以通过调用 `cluster.query(node, name)` 查询到这个名字对应的数字地址。如果名字不存在，则抛出 error 。
 
 由于历史原因，这套命名方案和上一节的方案并存。但这节描述的方案更为推荐。因为这套命名体系仅在 cluster 的模块中存在，并不影响 skynet 底层的命名系统，更容易为日后扩展。而 skynet 底层的命名系统已不再推荐使用。
 
