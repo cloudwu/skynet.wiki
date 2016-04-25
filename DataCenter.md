@@ -23,3 +23,7 @@ local datacenter = require "datacenter"
 注意：这三个 api 都会阻塞住当前 coroutine ，留心异步重入的问题。
 
 和 [[UniqueService]] 相比较，datacenter 使用起来更加灵活。你还可以通过它来交换 [[Multicast]] 的频道号等各种信息。但是，datacenter 其实是通过在 master 节点上部署了一个专门的数据中心服务来共享这些数据的。所有对 datacenter 的查询，都需要和中心节点通讯（如果你是多节点的架构的话），这有时会造成瓶颈。如果你只需要简单的服务地址管理，[[UniqueService]] 做的更好，它会在每个节点都缓存查询结果。
+
+在cluster模式下使用
+=====
+该功能在cluster模式下不能直接使用，需要自己实现。
