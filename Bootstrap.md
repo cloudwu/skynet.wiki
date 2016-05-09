@@ -6,7 +6,7 @@ skynet 节点通过运行 skynet 主程序启动，必须在启动命令行传�
 
 bootstrap 这个配置项关系着 skynet 运行的第二个服务。通常通过这个服务把整个系统启动起来。默认的 bootstrap 配置项为 `"snlua bootstrap"` ，这意味着，skynet 会启动 snlua 这个服务，并将 bootstrap 作为参数传给它。snlua 是 lua 沙盒服务，bootstrap 会根据配置的 luaservice 匹配到最终的 lua 脚本。如果按默认配置，这个脚本应该是 service/bootstrap.lua 。
 
-如无必要，你不需要更改 booststrap 配置项，让默认的 bootstrap 脚本工作。目前的 bootstrap 脚本如下：
+如无必要，你不需要更改 bootstrap 配置项，让默认的 bootstrap 脚本工作。目前的 bootstrap 脚本如下：
 ```lua
 local skynet = require "skynet"
 local harbor = require "skynet.harbor"
