@@ -24,3 +24,7 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [战斗方块](http://www.iapploft.net/2016/05/03/BattleBlocks/) 
 
 * [战场双马尾](http://www.shuangmawei.net/) 
+
+* [OpenWorldGame](https://github.com/nottvlike/OpenWorldGame)
+
+* [slua+skynet](https://github.com/nottvlike/slua)
