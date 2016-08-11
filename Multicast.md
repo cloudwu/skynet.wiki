@@ -8,7 +8,7 @@ local mc = require "multicast"
 local channel = mc.new()  -- 创建一个频道，成功创建后，.channel 是这个频道的 id 。
 local c2 = mc.new {
   channel = channel.channel,  -- 绑定上一个频道
-  dispatch = function (channel, source, ...) return,  -- 设置这个频道的消息处理函数
+  dispatch = function (channel, source, ...) end,  -- 设置这个频道的消息处理函数
 }
 ```
 如上面的例子，new 函数可以接收一个参数表。channel 是频道 id ，dispatch 是订阅消息的回调函数。如果你不给出 channel id ，则新创建出一个频道来。
