@@ -30,3 +30,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [slua+skynet](https://github.com/nottvlike/slua)
 
 * [六界](http://lj.awo.cn/phone/)
+
+* [永恒手游](http://yh.tuyoo.com/)
