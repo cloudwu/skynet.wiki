@@ -115,3 +115,5 @@ skynet 提供了一个非常简单的 http 客户端模块。你可以用:
 另外，httpc 还提供了简单的 `httpc.get` 以及 `httpc.post` 的封装，具体可以参考源代码。
 
 如果有https的需求，可使用 [lua-webclient](http://github.com/dpull/lua-webclient) 它是libcurl multi interface的简单封装，支持单线程，非阻塞的大量http、https请求。
+
+httpc 可以通过设置 httpc.timeout 的值来控制超时时间。时间单位为 1/100 秒。
