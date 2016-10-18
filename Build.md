@@ -20,7 +20,7 @@ skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译�
 
 skynet 对 malloc api 做了 hook ，用来统计 skynet 内部服务分别占用了多少内存。这个 hook 是用实现 malloc 等同名 api 以重载 libc 对应 api 实现的。同时，为了内存管理的高效，默认链接了 jemalloc 。
 
-而在 MacOSX 下，这种 hook 手段是不成立的。需要额外编写 memory zone ，这将引入更多复杂的问题，所以直接在编译时就关闭了 jemaloc 。如果你在 linux 下也不想使用 jemalloc 以及 skynet 自带的服务内存统计模块，那么可以参考 platform.mk 中针对 macosx 的写法关闭它们。
+而在 MacOSX 下，这种 hook 手段是不成立的。需要额外编写 memory zone ，这将引入更多复杂的问题，所以直接在编译时就关闭了 jemalloc 。如果你在 linux 下也不想使用 jemalloc 以及 skynet 自带的服务内存统计模块，那么可以参考 platform.mk 中针对 macosx 的写法关闭它们。
 
 注意：编译 jemalloc 需要先安装 autoconf 工具。
 
