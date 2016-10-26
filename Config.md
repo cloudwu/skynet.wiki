@@ -53,6 +53,7 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
 * **lua_cpath** 将添加到 package.cpath 中的路径，供 require 调用。
 * **preload** 在设置完 package 中的路径后，加载 lua 服务代码前，loader 会尝试先运行一个 preload 制定的脚本，默认为空。
 * **snax** 用 snax 框架编写的服务的查找路径。
+* **profile** 默认为 true, 可以用来统计每个服务使用了多少 cpu 时间。在 DebugConsole 中可以查看。会对性能造成微弱的影响，设置为 false 可以关闭这个统计。
 
 另外，你也可以把一些配置选项配置在环境变量中。比如，你可以把 thread 配置在 `SKYNET_THREAD` 这个环境变量里。你可以在 config 文件中写：
 ```
