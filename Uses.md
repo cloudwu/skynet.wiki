@@ -34,3 +34,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [永恒手游](http://yh.tuyoo.com/)
 
 * [秘境物语](http://mjwy.ztgame.com/)
+
+* [美食战争](http://foodgame.61games.cn/web/main.html)
