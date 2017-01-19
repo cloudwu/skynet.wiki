@@ -40,3 +40,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [中国象棋服务器](https://github.com/yuanfengyun/chess_server)
 
 * [钢炼之魂](http://www.9game.cn/glzh/)
+
+* [海龙王](http://hlw.wan889.com/)
