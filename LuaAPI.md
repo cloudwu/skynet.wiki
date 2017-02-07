@@ -111,6 +111,22 @@ skynet.response 返回的闭包可用于延迟回应。调用它时，第一个�
 
 注：skynet.ret 和 skynet.response 都是非阻塞 API 。
 
+**关于消息数据指针**
+
+skynet 服务间传递的消息在底层是用 C 指针/lightuserdata 加一个数字长度来表示的。当一条消息进入 skynet 服务时，该消息会根据消息类别分发到对应的类别处理流程，（由 `skynet.register_protocol` ) 。这个消息数据指针是由发送消息方生成的，通常是由 `skynet_malloc` 分配的内存块。默认情况下，框架会在之后调用 `skynet_free` 释放这个指针。
+
+如果你想阻止框架调用 `skynet_free` 可以使用 `skynet.forward_type` 取代 `skynet.start` 调用。和 `skynet.start` 不同，`skynet_forwardtype` 需要多传递一张表，表示哪些类的消息不需要框架调用 `skynet_free` 。例如：
+
+```lua
+skynet.forward_type( { [skynet.PTYPE_LUA] = skynet.PTYPE_USER }, start_func )
+```
+
+表示 `PTYPE_LUA` 类的消息处理完毕后，不要调用 `skynet_free` 释放消息数据指针。这通常用于做消息转发。
+
+这里由于框架默认定义了 `PTYPE_LUA` 的处理流程，而 `skynet.register_protocol` 不准重定义这个流程，所以我们可以重定向消息类型为 `PTYPE_USER` 。
+
+还有另一种情况也需要用 `skynet.forward_type` 阻止释放消息数据指针：如果针对某种特别的消息，传了一个复杂对象（而不是由 `skynet_malloc` 分配出来的整块内存；那么就可以让框架忽略数据指针，而自己调用对象的释放函数去释放这个指针。
+
 消息的序列化
 ========
 在上一节里我们提到，每类消息都应该定义该类型的打包和解包函数。
