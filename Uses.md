@@ -42,3 +42,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [钢炼之魂](http://www.9game.cn/glzh/)
 
 * [海龙王](http://hlw.wan889.com/)
+
+* [消消果缤纷](http://xxl.xygame.com/)
