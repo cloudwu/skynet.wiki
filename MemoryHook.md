@@ -9,3 +9,5 @@ skynet 实现了一个和 jemalloc 无关的 memory hook ，用来做服务占�
 注: 在 1.0 beta 之后，对于 lua 服务使用的默认分配器不再 hook 统计内存开销。它只统计 C 模块中的内存使用。如果你想修改这个行为，可以阅读 https://github.com/cloudwu/skynet/blob/master/skynet-src/malloc_hook.c
 
 参考： https://github.com/cloudwu/skynet/blob/master/service/cmemory.lua
+
+单个 VM 可以限制内存上限，见：https://github.com/cloudwu/skynet/blob/master/test/testmemlimit.lua
