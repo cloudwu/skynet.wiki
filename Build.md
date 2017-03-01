@@ -13,6 +13,10 @@ git clone https://github.com/cloudwu/skynet.git
 
 skynet 的开发环境是 Ubuntu Linux 。但同时也应该能在其它 Linux 平台编译运行。它同时支持 MacOSX 及 FreeBSD ，没有经过严格测试、不保证没有问题。
 
+mac osx:brew install readline autoconf
+centos:yum install -y readline-devel autoconf
+ubuntu:apt-get install readline-dev autoconf
+
 skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译器编译。所以你需要先安装 gcc 4.4及以上版本。（Clang 应该也没有问题）。它还需要 GNU Make 以运行 Makefile 脚本。
 
 关于 jemalloc[2] 和 malloc hook
