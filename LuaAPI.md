@@ -202,4 +202,4 @@ skynet 的定时器实现的非常高效，所以一般不用太担心性能问�
 
 `skynet.wait()` 把当前 coroutine 挂起。通常这个函数需要结合 `skynet.wakeup` 使用。
 
-`skynet.wakeup(co)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。
+`skynet.wakeup(co)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。在 1.0 版中 wakeup 不保证次序，目前的版本则可以保证。
