@@ -163,7 +163,7 @@ skynet 默认提供了一套对 lua 数据结构的序列化方案。即上一�
 ========
 每个 skynet 服务都必须有一个启动函数。这一点和普通 Lua 脚本不同，传统的 Lua 脚本是没有专门的主函数，脚本本身即是主函数。而 skynet 服务，你必须主动调用 `skynet.start(function() ... end)` 。
 
-`skynet.start` 注册一个函数为这个服务的启动函数。当然你还是可以在脚本中随意写一个 Lua 代码，它们会先于 start 函数执行。但是，不要在外面调用 skynet 的阻塞 API ，因为框架将无法唤醒它们。
+`skynet.start` 注册一个函数为这个服务的启动函数。当然你还是可以在脚本中随意写一段 Lua 代码，它们会先于 start 函数执行。但是，不要在外面调用 skynet 的阻塞 API ，因为框架将无法唤醒它们。
 
 如果你想在 `skynet.start` 注册的函数之前做点什么，可以调用 `skynet.init(function() ... end)` 。这通常用于 lua 库的编写。你需要编写的服务引用你的库的时候，事先调用一些 skynet 阻塞 API ，就可以用 `skynet.init` 把这些工作注册在 start 之前。
 
