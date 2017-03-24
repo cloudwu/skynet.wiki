@@ -5,7 +5,7 @@
 `skynet.stat(what)` 可以返回当前服务的性能统计信息，what 可以是以下字符串。
 
 * `"mqlen"` 消息队列中堆积的消息数量。如果消息是均匀输入的，那么 mqlen 不断增长就说明已经过载。你可以在消息的 dispatch 函数中首先判断 mqlen ，在过载发生时做一些处理（至少 log 记录下来，方便定位问题）。
-* `"cpu"` 占用的 cpu 总时间。
+* `"cpu"` 占用的 cpu 总时间。需要在 [[Config]] 配置 profile 为 true 。
 * `"message"` 处理的消息条数。
 
 profile 模块可以帮助统计一个消息处理使用的系统时间。
