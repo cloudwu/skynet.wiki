@@ -198,6 +198,24 @@ skynet 的内部时钟精度为 1/100 秒。
 
 skynet 的定时器实现的非常高效，所以一般不用太担心性能问题。不过，如果你的服务想大量使用定时器的话，可以考虑一个更好的方法：即在一个service里，尽量只使用一个 `skynet.timeout` ，用它来触发自己的定时事件模块。这样可以减少大量从框架发送到服务的消息数量。毕竟一个服务在同一个单位时间能处理的外部消息数量是有限的。
 
+timeout 没有取消接口，这是因为你可以简单的封装它获得取消的能力：
+
+```lua
+function cancelable_timeout(ti, func)
+  skynet.timeout(ti, function()
+    if func then
+      func()
+    end)
+  return function()
+    func = nil
+  end
+end
+
+local cancel = cancelable_timeout(ti, dosomething)
+
+cancel()  -- canel dosomething
+```
+
 `skynet.fork(func, ...)` 从功能上，它等价于 `skynet.timeout(0, function() func(...) end)` 但是比 timeout 高效一点。因为它并不需要向框架注册一个定时器。
 
 `skynet.wait()` 把当前 coroutine 挂起。通常这个函数需要结合 `skynet.wakeup` 使用。
