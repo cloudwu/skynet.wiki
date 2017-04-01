@@ -202,13 +202,16 @@ timeout 没有取消接口，这是因为你可以简单的封装它获得取消
 
 ```lua
 function cancelable_timeout(ti, func)
-  skynet.timeout(ti, function()
+  local function cb()
     if func then
       func()
-    end)
-  return function()
+    end
+  end
+  local function cancel()
     func = nil
   end
+  skynet.timeout(ti, cb)
+  return cancel
 end
 
 local cancel = cancelable_timeout(ti, dosomething)
