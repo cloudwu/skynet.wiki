@@ -38,7 +38,7 @@ Welcome to skynet console
 * debug address 针对一个 lua 服务启动内置的单步调试器。http://blog.codingnow.com/2015/02/skynet_debugger.html
 * logon/logoff address 记录一个服务所有的输入消息到文件。需要在 [[Config]] 里配置 logpath 。
 * inject address script 将 script 名字对应的脚本插入到指定服务中运行（通常可用于热更新补丁）。
-
+* call address 调用一个服务的lua类型接口，格式为: call address "foo", arg1, ... 注意接口名和string型参数必须加引号,且以逗号隔开。
 
 
 
