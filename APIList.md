@@ -1,6 +1,6 @@
-以下列出了所有 skynet 目前提供的 lua 模块的 API 列表：
+以下列出了所有 skynet 目前提供的 lua 模块的 API 列表，细节待补充：
 
-**skynet**
+**skynet** [[LuaAPI]]
 
 构建服务需要的 API ：
 * register_protocol(class) 在当前服务类注册一类消息的处理机制。
@@ -83,5 +83,54 @@
 * filter(filter_func, start_func) 为当前服务注册一个消息处理函数，并在每条消息前注册一个消息过滤器。
 * monitor(address) 注册一个全局服务监控服务，监控所有服务的退出事件。
 
+**skynet.cluster** [[Cluster]]
 
+* call(node, address, ...) 向一个节点上的一个服务提起一个请求，等待回应。
+* send(node, address, ...) 向一个节点上的一个服务推送一条消息。
+* open(port) 让当前节点监听一个端口。
+* reload([config]) 重新加载当前节点的网络配置，可以提供一个 config 表，取代文件配置。
+* proxy(node, address) 为远程节点上的服务创建一个本地代理服务。
+* snax(node, name, address) 向远程节点上的 snax 服务创建一个本地代理。
+* register(name, address) 在当前节点上为一个服务起一个字符串名字，之后可以用这个名字取代地址。
+* query(node, name) 在远程节点上查询一个名字对应的地址。
 
+**skynet.coroutine** [[Coroutine]]
+
+用于取代 lua 默认的 coroutine 库，以和 skynet 框架配合。新增 api 有：
+* thread(co) 返回一个 coroutine 所属的 skynet 任务。
+
+**skynet.codecache** [[CodeCache]]
+
+**skynet.profile** [[Profile]]
+
+**skynet.datacenter** [[DataCenter]]
+
+**skynet.harbor** [[Cluster]]
+
+**skynet.multicast** [[Multicast]]
+
+**skynet.queue** [[CriticalSection]]
+
+**skynet.sharedata** [[ShareData]]
+
+**skynet.socket** [[Socket]]
+
+**skynet.dns** [[Socket]]
+
+**skynet.socketchannel** [[SocketChannel]]
+
+待补充：
+
+**skynet.db.redis**
+
+**skynet.db.mongo**
+
+**skynet.db.mysql**
+
+**bson**
+
+**sproto**
+
+**skynet.crypt**
+
+**http** 
