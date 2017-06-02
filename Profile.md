@@ -28,7 +28,7 @@ end
 
 加上 profile 就变成了这样：
 ```lua
-local profile = require "profile"
+local profile = require "skynet.profile"
 
 local ti = {}
 

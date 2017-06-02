@@ -11,7 +11,7 @@
 所以、skynet 提供了一个更高层的封装：socket channel 。
 
 ```lua
-local sc = require "socketchannel"
+local sc = require "skynet.socketchannel"
 
 local channel = sc.channel {
   host = "127.0.0.1",

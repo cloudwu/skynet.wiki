@@ -8,7 +8,7 @@ skynet 从 v0.5.0 开始提供了简单的 http 服务器的支持。`skynet.htt
 -- examples/simpleweb.lua
 
 local skynet = require "skynet"
-local socket = require "socket"
+local socket = require "skynet.socket"
 local httpd = require "http.httpd"
 local sockethelper = require "http.sockethelper"
 local urllib = require "http.url"

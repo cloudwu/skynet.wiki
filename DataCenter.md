@@ -8,7 +8,7 @@ datacenter 类似一个全网络共享的注册表。它是一个树结构，任
 
 datacenter 是一个 lua 库，使用：
 ```lua
-local datacenter = require "datacenter"
+local datacenter = require "skynet.datacenter"
 ```
 可以进入。
 

@@ -5,7 +5,7 @@ skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端
 所谓阻塞模式，实际上是利用了 lua 的 coroutine 机制。当你调用 socket api 时，服务有可能被挂起（时间片被让给其他业务处理)，待结果通过 socket 消息返回，coroutine 将延续执行。
 
 ```lua
-local socket = require "socket"
+local socket = require "skynet.socket"
 ```
 
 这样就可以在你的服务中引入这组 api 。
@@ -85,7 +85,7 @@ skynet 为 udp 协议做了有限的支持。和 tcp 协议不同，udp 协议�
 skynet 暂时不打算在底层实现非阻塞的域名查询。但提供了一个上层模块来辅助你解决 dns 查询时造成的线程阻塞问题。
 
 ```lua
-local dns = require "dns"
+local dns = require "skynet.dns"
 ```
 
 这样可以加载这个模块，它有两个方法。

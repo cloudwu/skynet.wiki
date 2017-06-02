@@ -1,5 +1,5 @@
 ```lua
-local mc = require "multicast"
+local mc = require "skynet.multicast"
 ```
 引入 multicast 模块后，你可以使用 skynet 的组播方案。你可以自由创建一个频道，并可以向其中投递任意消息。频道的订阅者可以收到投递的消息。
 

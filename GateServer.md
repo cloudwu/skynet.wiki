@@ -77,7 +77,7 @@ gateserver.closeclient(fd) -- 关闭 fd
 lualib-src/lua-netpack.c 是处理这类数据包的库。
 
 ```lua
-local netpack = require "netpack"
+local netpack = require "skynet.netpack"
 ```
 可以加载这个库。
 

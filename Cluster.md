@@ -60,7 +60,7 @@ db = "127.0.0.1:2528"
 接下来，你需要在 db 的启动脚本里写上 `cluster.open "db"` 。示例见 examples/cluster1.lua 。
 ```lua
 local skynet = require "skynet"
-local cluster = require "cluster"
+local cluster = require "skynet.cluster"
 
 skynet.start(function()
 	local sdb = skynet.newservice("simpledb")
@@ -75,7 +75,7 @@ end)
 在 examples/cluster2.lua 中示范了如何调用 db 上的 .simpledb 服务。（ .simpledb 原本是一个本地服务，但通过 cluster 接口，其它节点也可以访问到它。）
 ```lua
 local skynet = require "skynet"
-local cluster = require "cluster"
+local cluster = require "skynet.cluster"
 
 skynet.start(function()
 	local proxy = cluster.proxy("db", ".simpledb")

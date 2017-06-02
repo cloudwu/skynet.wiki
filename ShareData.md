@@ -18,7 +18,7 @@ ShareData
 sharedata 模块正是为了解决这种需求而设计出来的。sharedata 只支持在同一节点内（同一进程下）共享数据，如果需要跨节点，需要自行同步处理。
 
 ```lua
-local sharedata = require "sharedata"
+local sharedata = require "skynet.sharedata"
 ```
 
 可以引入这个模块。
@@ -58,7 +58,7 @@ STM (Software transactional memory) 模块同样基于共享内存，所以也�
 
 stm 是以一个 C 编写的 lua 模块形式提供的。
 ```lua
-local stm = require "stm"
+local stm = require "skynet.stm"
 ```
 可以引入这个模块。由于 api 多是操作 C 指针，所以调用其中的 api 上需要小心（否则会有内存泄露）。
 
