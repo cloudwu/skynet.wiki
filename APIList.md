@@ -55,7 +55,7 @@
 用于某些特殊需要，只有在明确知道其意义再使用的 API ：
 
 * harbor(addr) 查询一个服务地址在哪个节点上。
-* rawsend(addr, type, msg, sz) 勇 type 类型向 addr 发送一个打包好的消息。
+* rawsend(addr, type, msg, sz) 用 type 类型向 addr 发送一个打包好的消息。
 * rawcall(addr, type, msg, sz) 用 type 类型发送一个已经打包好的消息到 addr ，并等待对方的回应，但不对回应信息解包。
 * trash(msg, sz) 销毁一个指针和长度定义的消息包。
 * dispatch_unknown_request(func) 为无法处理的消息类型设定一个处理函数。
