@@ -11,3 +11,11 @@ skynet 实现了一个和 jemalloc 无关的 memory hook ，用来做服务占�
 参考： https://github.com/cloudwu/skynet/blob/master/service/cmemory.lua
 
 单个 VM 可以限制内存上限，见：https://github.com/cloudwu/skynet/blob/master/test/testmemlimit.lua
+
+## Double Free 及内存越界检查
+
+C 模块中，不小心对同一个内存地址调用多次 free ，或是写了多余的数据超过了申请的内存空间，都是比较常见的 bug 源。在 skynet issue 中有很多 coredump 报告都来源于直接或间接的犯了这种错误。
+
+虽然保证不出此类 bug 并不是 skynet 框架的职责，但在这里还是提供了一个叫做 `MEMORY_CHECK` 的宏帮助检查。
+
+在 `malloc_hook.c` 中打开注释的 `#define MEMORY_CHECK` 将在每次内存分配时都再内存块的末尾记录一个额外的 tag ，在释放的时候修改。一旦发生 double free ，将立刻发现。同时这个技巧也可以部分的检测出内存写越界。
