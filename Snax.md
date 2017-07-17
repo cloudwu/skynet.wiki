@@ -114,7 +114,7 @@ function hotfix(...)
 	return temp
 end
 
-]]))
+]])
 ```
 
 这样便改写了 accept.hello 方法。在 patch 中声明的 local i 和 local hello 在之前的版本中也有同名的 local 变量。
