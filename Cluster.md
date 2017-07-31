@@ -61,6 +61,7 @@ db = "127.0.0.1:2528"
 ```lua
 local skynet = require "skynet"
 local cluster = require "skynet.cluster"
+require "skynet.manager"
 
 skynet.start(function()
 	local sdb = skynet.newservice("simpledb")
