@@ -8,7 +8,7 @@
 * init(func) 若服务尚未初始化完成，则注册一个函数等服务初始化阶段再执行；若服务已经初始化完成，则立刻运行该函数。
 * dispatch(type, func) 为 type 类型的消息设定一个处理函数。
 * getenv(key) 返回当前进程内注册表项的值。
-* setenv(key,value) 向当前进程内注册表添加或重置一项。
+* setenv(key,value) 向当前进程内注册表添加一项(不可以重置已有配置项）。
 * memlimit(bytes) 设定当前服务最多可以使用多少字节的内存，该函数必须先于 start 函数调用。
 
 构建框架需要的 API ：
