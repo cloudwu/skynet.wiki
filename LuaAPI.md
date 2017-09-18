@@ -52,7 +52,7 @@ require "skynet.manager"
 
 同时，我们还可以给地址起一个名字方便使用。
 
-`skynet.register(name)` 可以为自己注册一个别名。（别名必须在 32 个字符以内）
+`skynet.register(name)` 可以为自己注册一个别名。（别名必须在 16 个字符以内）
 
 `skynet.name(name, address)` 为一个地址命名。`skynet.name(name, skynet.self())` 和 `skynet.register(name)` 功能等价。
 
