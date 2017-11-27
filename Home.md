@@ -4,7 +4,7 @@ Welcome to the skynet wiki!
 
 欢迎使用 skynet ，这是一个轻量级的为在线游戏服务器打造的框架。但从社区 [[Community]] 的反馈结果看，它也不仅仅使用在游戏服务器领域。[[Uses]] 收集了很少一部分使用 skynet 的项目，但实际项目要多得多。欢迎你把你的项目也加到这个列表中。
 
-如果你对 skynet 毫无了解，那么可以先阅读一下 [[GettingStarted]]。由于 skynet 本身并不复杂，同时建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。
+如果你对 skynet 毫无了解，那么可以先阅读一下 [[GettingStarted]]。由于 skynet 本身并不复杂，同时建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。还有一些同学自发编写的第三方文档 [[ThirdPartyDocument]] 供参考。
 
 [[Build]] skynet 非常简单，动手编译一个试着玩一下是个很好的开始。examples 和 test 目录下有些例子。如果你想自己动手做二次开发，你可以从理解 [[Bootstrap]] 开始，一开始不要尝试集群 [[Cluster]] 。
 
