@@ -1,3 +1,4 @@
+* gitter: https://gitter.im/skynet-im/
 * QQ 群: 340504014
 * Telegram 群：https://t.me/skynet123
 * 中文邮件列表: https://groups.google.com/d/forum/skynet-users
