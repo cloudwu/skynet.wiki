@@ -14,6 +14,6 @@ Welcome to the skynet wiki!
 
 通过这套 [[Socket]] API以及更方便的 [[SocketChannel]]（更容易实现 socket 池和断开重连） ，可以让 skynet 异步调度外部 socket 事件。对外部独立服务的访问，最好都通过这套 API 的封装。如果外部库直接调用系统的 socket ，很可能阻塞住 skynet 的工作线程，发挥不出性能。目前 redis 和 MongoDB 都有内置的封装好的 driver 可供使用。也有社区的同学封装了 [[MySQL]] 库。
 
-如果你找不到你需要的外部组件的 skynet driver ，可以自己来编写，社区欢迎你的贡献。当然，你也可以写一个独立程序和外部组件沟通，再和 skynet 通讯。通讯协议可以自行定义、也可以使用 [[Http]] 协议。另有第三方的库可以选择[1] 支持 websocket。
+如果你找不到你需要的外部组件的 skynet driver ，可以自己来编写，社区欢迎你的贡献。当然，你也可以写一个独立程序和外部组件沟通，再和 skynet 通讯。通讯协议可以自行定义，也可以使用 [[Http]] 协议。另有第三方的库可以选择[1] 支持 websocket。
 
 [1]: https://github.com/xinmingyao/skynet_web
