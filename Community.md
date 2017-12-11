@@ -1,4 +1,3 @@
-![test](https://www.processon.com/view/57d0d447e4b0942d7a6d627b)
 IM 群组
 
 |群组         | 地址 | 说明
