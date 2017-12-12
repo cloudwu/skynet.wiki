@@ -17,4 +17,4 @@ IM 群组
 |[skynet-mingw](https://github.com/dpull/skynet-mingw)|对skynet无任何改动的windows版 [blog](http://www.dpull.com/blog/2015-11-08-skynet_mingw)
 |[metoo](https://github.com/fztcjjl/metoo)| A game engine based on skynet
 |[mj_server](https://github.com/yuanfengyun/mj_server)| 基于 skynet 的房卡类棋牌服务器
-|[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用skynet搭建的服务端框架,架构使用棋牌大厅游戏的架构, 当然也可以用做全球同服的RPG游戏服务端.支持分布式布署, 网关和游戏服务可以是动态调整的.支持sproto协议, 兼容protobuf, 只需要做小小改动可以替换为protobuf.支持websocket和TCP协议, 客户端底层更换网络层, 上层业务协议不需要改变.支持https, 使用openssl和libcurl, 可以使用https做为第三方sdk接入.支持redis缓存mysql数据库落地
+|[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用skynet搭建的服务端框架,架构使用棋牌大厅游戏的架构, 当然也可以用做全球同服的RPG游戏服务端.支持分布式布署, 网关和游戏服务可以是动态调整的.
