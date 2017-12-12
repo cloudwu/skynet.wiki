@@ -16,3 +16,4 @@ IM 群组
 |[skynet websocket](https://github.com/Skycrab/skynet_websocket)|
 |[skynet-mingw](https://github.com/dpull/skynet-mingw)|对skynet无任何改动的windows版 [blog](http://www.dpull.com/blog/2015-11-08-skynet_mingw)
 |[metoo](https://github.com/fztcjjl/metoo)| A game engine based on skynet
+|[mj_server](https://github.com/yuanfengyun/mj_server)| 基于 skynet 的房卡类棋牌服务器
