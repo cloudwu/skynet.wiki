@@ -17,4 +17,4 @@ IM 群组
 |[skynet-mingw](https://github.com/dpull/skynet-mingw)|对skynet无任何改动的windows版 [blog](http://www.dpull.com/blog/2015-11-08-skynet_mingw)
 |[metoo](https://github.com/fztcjjl/metoo)| A game engine based on skynet
 |[mj_server](https://github.com/yuanfengyun/mj_server)| 基于 skynet 的房卡类棋牌服务器
-|[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用skynet搭建的服务端框架,架构使用棋牌大厅游戏的架构, 当然也可以用做全球同服的RPG游戏服务端.支持分布式布署, 网关和游戏服务可以是动态调整的.
+|[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用 skynet 搭建的服务端框架,架构使用棋牌大厅游戏的架构, 当然也可以用做全球同服的 RPG 游戏服务端.
