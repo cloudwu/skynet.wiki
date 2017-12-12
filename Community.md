@@ -11,5 +11,6 @@ IM 群组
 
 |项目 | 说明|
 |--- | ---|
-[skynet php 客户端]|(https://github.com/firedtoad/crypt) php skynet 客户端扩展
-[skynet windows cygwin版本]|(https://github.com/firedtoad/skynet-mingw/tree/cygwin64)  cygwin版本 解决了stdin不能select等问题
+[skynet php 客户端](https://github.com/firedtoad/crypt) | php skynet 客户端扩展
+[skynet windows cygwin版本](https://github.com/firedtoad/skynet-mingw/tree/cygwin64) | cygwin版本 解决了stdin不能select等问题
+|[skynet websocket](https://github.com/Skycrab/skynet_websocket)|
