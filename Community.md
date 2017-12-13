@@ -20,5 +20,5 @@ IM 群组
 |[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用 skynet 搭建的服务端框架,架构使用棋牌大厅游戏的架构, <br>当然也可以用做全球同服的 RPG 游戏服务端.
 |[服务器Demo框架](https://github.com/Naivebug/skynet_gameserver_study)|skynet_gameserver_study
 |[方便导表工具](https://github.com/Naivebug/pyhton_read_excel_to_lua)|excel to lua
-|[Export excel to xml, json, lua, etc., and automatically generate the read code.](https://github.com/yanghuan/proton)
+|[另一个导表工具](https://github.com/yanghuan/proton)| Export excel to xml, json, lua, etc.
 |[C#客户端网络库](https://github.com/Naivebug/game_C-_clientnet)|可用于连入skynet_gameserver_study学习
