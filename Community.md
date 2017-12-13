@@ -22,3 +22,6 @@ IM 群组
 |[方便导表工具](https://github.com/Naivebug/pyhton_read_excel_to_lua)|excel to lua
 |[另一个导表工具](https://github.com/yanghuan/proton)| Export excel to xml, json, lua, etc.
 |[C#客户端网络库](https://github.com/Naivebug/game_C-_clientnet)|可用于连入skynet_gameserver_study学习
+|[proton](https://github.com/yanghuan/proton)| proton是一个将excel导出为配置文件的工具，可以导出为xml、json、lua格式，通过外部扩展可支持自动生成读取配置的代码，简单灵活易于使用，确不失强大。
+|[xlsx2lua](https://github.com/shuimu98/domi-lab/tree/master/golang/xlsx2lua)|xlsx生成lua文件
+|[excel2xx](https://github.com/cupen/excel2xx)|提取 Excel 里的数据，导出为各种结构化的文本。除了提供命令行下的可执行脚本外也提供了 Python API，但后续版本的兼容性不作绝对保证，请自备智慧与勇气。
