@@ -18,3 +18,6 @@ IM 群组
 |[metoo](https://github.com/fztcjjl/metoo)| A game engine based on skynet
 |[mj_server](https://github.com/yuanfengyun/mj_server)| 基于 skynet 的房卡类棋牌服务器
 |[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用 skynet 搭建的服务端框架,架构使用棋牌大厅游戏的架构, <br>当然也可以用做全球同服的 RPG 游戏服务端.
+|[服务器Demo框架](https://github.com/Naivebug/skynet_gameserver_study)|skynet_gameserver_study
+|[方便导表工具](https://github.com/Naivebug/pyhton_read_excel_to_lua)|excel to lua
+|[C#客户端网络库](https://github.com/Naivebug/game_C-_clientnet)|可用于连入skynet_gameserver_study学习
