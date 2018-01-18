@@ -54,3 +54,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [狩猎场Online](https://itunes.apple.com/cn/app/%E7%8B%A9%E7%8C%8E%E5%9C%BAonline-3d%E5%A4%9A%E4%BA%BA%E8%81%94%E7%BD%91%E6%89%93%E7%8C%8E/id1111239450?mt=8)
 
 * [sailcraft 策略游戏，全球同服](https://play.google.com/store/apps/details?id=com.seabattle.uq)
+
+* [武器之王](https://www.taptap.com/app/11839)
