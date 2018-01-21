@@ -66,7 +66,7 @@ socket channel 在创建时，并不会立即建立连接。如果你什么都�
 
 你也可以主动调用 channel:connect(true) 尝试连接一次。如果失败，抛出 error 。这里参数 true 表示只尝试一次，如果不填这个参数，则一直重试下去。
 
-由于连接可能发生在任何 request 之前（只要前一次操作检测到连接是断开状态就会重新发起连接），所以 socket channel 支持认证流程，允许在建立连接后，立刻做一些交互。如果开启这个功能，需要在创建 channel 时，填写一个 auth 函数。和 response 函数一样，会给它传入一个 sock 对象。auth 函数不需要返回值，如果认证失败，在 auth 函数中抛出 error 即可。
+由于连接可能发生在任何 request 之前（只要前一次操作检测到连接是断开状态就会重新发起连接），所以 socket channel 支持认证流程，允许在建立连接后，立刻做一些交互。如果开启这个功能，需要在创建 channel 时，填写一个 auth 函数。和 response 函数一样，会给它传入一个 channel 对象。auth 函数不需要返回值，如果认证失败，在 auth 函数中抛出 error 即可。
 
 ----
 
