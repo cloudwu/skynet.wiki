@@ -1,4 +1,4 @@
-![skynet logo](https://github.com/cloudwu/skynet/wiki/image/skynet.png)
+![skynet logo](https://github.com/cloudwu/skynet/wiki/image/skynet_metro.jpg)
 
 Welcome to the skynet wiki!
 
