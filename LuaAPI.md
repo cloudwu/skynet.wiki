@@ -111,6 +111,8 @@ skynet.response 返回的闭包可用于延迟回应。调用它时，第一个�
 
 注：skynet.ret 和 skynet.response 都是非阻塞 API 。
 
+如果你没有回应（ret 或 response）一个外部请求，session 不为 0 时，skynet 会写一条 log 提醒你这里可能有问题。你可以调用 skynet.ignoreret() 告诉框架你打算忽略这个 session 。这通常在你想利用 session 传递其它数据时（即，不用 skynet.call 调用）使用。比如，你可以将客户端的 socket fd 当成 session ，把外部消息直接转发给内部服务处理。
+
 **关于消息数据指针**
 
 skynet 服务间传递的消息在底层是用 C 指针/lightuserdata 加一个数字长度来表示的。当一条消息进入 skynet 服务时，该消息会根据消息类别分发到对应的类别处理流程，（由 `skynet.register_protocol` ) 。这个消息数据指针是由发送消息方生成的，通常是由 `skynet_malloc` 分配的内存块。默认情况下，框架会在之后调用 `skynet_free` 释放这个指针。
