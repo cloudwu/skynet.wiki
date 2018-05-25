@@ -225,6 +225,6 @@ cancel()  -- canel dosomething
 
 `skynet.fork(func, ...)` 从功能上，它等价于 `skynet.timeout(0, function() func(...) end)` 但是比 timeout 高效一点。因为它并不需要向框架注册一个定时器。
 
-`skynet.wait()` 把当前 coroutine 挂起。通常这个函数需要结合 `skynet.wakeup` 使用。
+`skynet.wait(token)` 把当前 coroutine 挂起，之后由 `skynet.wakeup` 唤醒。token 必须是唯一的，默认为 `coroutine.running()` 。
 
-`skynet.wakeup(co)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。在 1.0 版中 wakeup 不保证次序，目前的版本则可以保证。
+`skynet.wakeup(token)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。在 1.0 版中 wakeup 不保证次序，目前的版本则可以保证。
