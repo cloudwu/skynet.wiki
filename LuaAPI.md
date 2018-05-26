@@ -230,3 +230,9 @@ cancel()  -- canel dosomething
 `skynet.wait(token)` 把当前 coroutine 挂起，之后由 `skynet.wakeup` 唤醒。token 必须是唯一的，默认为 `coroutine.running()` 。
 
 `skynet.wakeup(token)` 唤醒一个被 `skynet.sleep` 或 `skynet.wait` 挂起的 coroutine 。在 1.0 版中 wakeup 不保证次序，目前的版本则可以保证。
+
+日志跟踪
+=======
+`skynet.error(log)` 可以用来写文本日志。日志输出的目的地请参考 [[Config]] 。
+
+`skynet.trace()` 在一个消息处理流程中，如果调用了这个 api ，将开启消息跟踪日志。每次调用都会生成一个唯一 tag ，所有当前执行流，和调用到的其它服务，都会计入日志中。具体解释，可以参考 https://blog.codingnow.com/2018/05/skynet_trace.html
