@@ -31,3 +31,7 @@
  * freebsd10下make报错Need an operator？
 
  > 安装gmake，使用gmake编译。
+
+ * skynet 支持 https 吗？
+ 
+ > 暂时只支持 http，可以使用 nginx 来支持。或者把 skynet 当成一个微服务架构来看，那么你可以用 python 或者 java 这些对 https 支持比较完善的工具来开发一个服务处理 https，mysql 也可以用同样的方法。 
