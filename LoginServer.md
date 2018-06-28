@@ -100,7 +100,7 @@ command 是第一个参数，通常约定为指令类型。这个函数的返回
 7. C2S : DES(secret, base64(token)) 使用 DES 算法，以 secret 做 key 加密传输 token 串。
 8. Server : call auth_handler(token) -> server, uid (A user defined method)
 9. Server : call login_handler(server, uid, secret) -> subid (A user defined method)
-10. S2C : 200 base64(subid) 发送确认信息 200 subid ，或发送错误码。
+10. S2C : 200 base64(subid) 发送确认信息 200 subid ，或发送错误码
 
 ### 错误码
 * 400 Bad Request . 握手失败
