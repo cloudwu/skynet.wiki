@@ -88,7 +88,7 @@ snax 服务中可以定义一组函数用于响应其它服务提出的请求，
 
 调用这类不需要返回值的远程方法，应该使用 **obj.post.foobar(...)** 。这个调用不会阻塞。所以你也不用担心这里服务会挂起，因为别的消息进入改变了服务的内部状态。
 
-注: post 不适用于 [[Cluster]] 模式, 只能用于本地消息或 master/slave 结构下的消息。
+注: 除了用于本地消息或 master/slave 结构下的消息，post 现在也适用于 [[Cluster]] 模式, 。
 
 热更新
 ------
@@ -130,6 +130,4 @@ patch 中可以包含一个 **function hotfix(...)** 函数，在 patch 提交�
 
 test/testping.lua 是对 pingserver 的调用范例，你可以查看它加深理解。
 
-snax 的实现分两部分：让服务工作起来的框架，实现在 service/snaxd.lua ；snax 的 api ，在 lualib/snax.lua 以及 lualib/snax/* 中。有兴趣的同学可以阅读源码。
-
-
+snax 的实现分两部分：让服务工作起来的框架，实现在 service/snaxd.lua ；snax 的 api ，在 lualib/snax.lua 以及 lualib/snax/* 中。有兴趣的同学可以
