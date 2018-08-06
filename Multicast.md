@@ -22,6 +22,8 @@ local c2 = mc.new {
 
 如果不再想收到该频道的消息，调用 `channel:unsubscribe` 。
 
+注意：没有引用的 channel 对象，gc 会收回掉，并自动 unsubscribe 。所以，如果需要 channel 的 dispatch 函数持续工作，你需要保持 channel 对象的引用。
+
 当一个频道不再使用，你可以调用 `channel:delete()` 让系统回收它。注：多次调用 `channel:delete` 是无害的，因为 channel id 不会重复使用。在频道被销毁后再调用 subscribe 或 publish 等也不会引起异常，但订阅是不起作用的，消息也不再广播。
 
 ----
