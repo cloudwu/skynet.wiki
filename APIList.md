@@ -69,7 +69,10 @@
 * init_service(func) 用 func 函数初始化服务。
 * endless() 查询当前服务的当前任务是否处于长期占用 cpu 的状态。
 * mqlen() 查询当前服务有多少尚未处理的消息。
-* task(result) 返回当前服务尚未处理完成的任务。
+* task(result) 返回当前服务尚未处理完成的任务调用堆栈信息。
+* task() 返回尚未处理完成的任务的个数。
+* task("init") 返回未完成的初始化任务的调用堆栈信息。
+* task(session) 返回 session 对应的任务的调用堆栈信息。
 * term(source) 假定 source 服务已经退出。
 
 通过导入 skynet.manager 的附加 API ，由于兼容目的或构建框架的目的而存在：
