@@ -58,3 +58,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [sailcraft 策略游戏，全球同服](https://play.google.com/store/apps/details?id=com.seabattle.uq)
 
 * [武器之王](https://www.taptap.com/app/11839)
+
+* [魂武 卡牌策略格斗](https://www.taptap.com/app/54682)
