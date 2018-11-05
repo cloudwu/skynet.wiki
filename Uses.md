@@ -62,3 +62,5 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [武器之王](https://www.taptap.com/app/11839)
 
 * [魂武 卡牌策略格斗](https://www.taptap.com/app/54682)
+
+* [FreeIOE 开源的工业智能数据网关项目](https://github.com/freeioe/freeioe)
