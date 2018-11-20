@@ -35,10 +35,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [战场双马尾](http://www.shuangmawei.net/) 
 
-* [OpenWorldGame](https://github.com/nottvlike/OpenWorldGame) ? 
-
-* [slua+skynet](https://github.com/nottvlike/slua)
-
 * [六界](http://lj.awo.cn/phone/)
 
 * [永恒手游](http://yh.tuyoo.com/)
