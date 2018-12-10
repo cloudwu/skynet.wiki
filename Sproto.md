@@ -37,7 +37,7 @@ dispatch 调用有两种可能的返回类别，由第一个返回值决定：
 * RESPONSE ：第一个返回值为 "RESPONSE" 时，第 2 和 第 3 个返回值分别为 session 和消息内容。消息内容通常是一个 table ，但也可能不存在内容（仅仅是一个回应确认）。
 
 ```lua
-local sender = host:attach(sp)  -- 这里的 sp 指向外发出的消息协议定义。
+local sender = host:attach(sp)  -- 这里的 sp 是向外发出的消息协议定义。
 ```
 attach 可以构造一个发送函数，用来将对外请求打包编码成可以被 dispatch 正确解码的数据包。
 
