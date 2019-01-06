@@ -18,6 +18,7 @@ IM 群组
 |[metoo](https://github.com/fztcjjl/metoo)| A game engine based on skynet
 |[mj_server](https://github.com/yuanfengyun/mj_server)| 基于 skynet 的房卡类棋牌服务器
 |[skynet-server](https://github.com/zhangshiqian1214/skynet-server)| 用 skynet 搭建的服务端框架,架构使用棋牌大厅游戏的架构, <br>当然也可以用做全球同服的 RPG 游戏服务端.
+|[ggApp](https://github.com/sundream/ggApp)|基于skynet的游戏服务端框架，网关支持tcp/kcp/websocket,编码协议支持sproto/protobuf/json,数据库支持redis集群/mongodb集群,可通过配置修改。提供了简易客户端和压测工具，已写好登录示例。
 |[服务器Demo框架](https://github.com/Naivebug/skynet_gameserver_study)|skynet_gameserver_study
 |[方便导表工具](https://github.com/Naivebug/pyhton_read_excel_to_lua)|excel to lua
 |[另一个导表工具proton](https://github.com/yanghuan/proton)| proton是一个将excel导出为配置文件的工具，可以导出为xml、json、lua格式，通过外部扩展可支持自动生成读取配置的代码，简单灵活易于使用，确不失强大。
