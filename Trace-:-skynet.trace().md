@@ -26,9 +26,15 @@ skynet 中每个服务都是独立 lua 虚拟机，虽然服务间相互发起�
 3. 1微秒 = 1000纳秒
 
 
-第三项表明发生的事件。trace 表示开始跟踪；call 表示向另一个服务发起了请求； request 表示该服务收到了这个请求。通常 call 和 request 是紧挨着的，request 的 log 来源提示了调用到哪个服务中去了，而 call 后面还会显示发起调用的调用栈。这两条时间戳的差值为 skynet 框架内部消息延迟。如果被调用服务过载，那么这个延迟就会偏大。
-
-response 表示服务回应了请求的消息，end 表示这个 tag 关联的请求在当前服务已经执行完毕。resume 表示当前服务被唤醒。sleep 表示被挂起（可能是因为调用 skynet.sleep 或 skynet.wait）。
+第三项表明发生的事件。
+* trace 表示开始跟踪；
+* call 表示向另一个服务发起了请求； 
+* request 表示该服务收到了这个请求。
+通常 call 和 request 是紧挨着的，request 的 log 来源提示了调用到哪个服务中去了，而 call 后面还会显示发起调用的调用栈。这两条时间戳的差值为 skynet 框架内部消息延迟。如果被调用服务过载，那么这个延迟就会偏大。
+* response 表示服务回应了请求的消息，
+* end 表示这个 tag 关联的请求在当前服务已经执行完毕。
+* resume 表示当前服务被唤醒。
+* sleep 表示被挂起（可能是因为调用 skynet.sleep 或 skynet.wait）。
 
 
 ***
