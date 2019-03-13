@@ -35,6 +35,7 @@ cpath = root.."cservice/?.so"
 * **harbor** 可以是 1-255 间的任意整数。一个 skynet 网络最多支持 255 个节点。每个节点有必须有一个唯一的编号。
 * 如果 harbor 为 0 ，skynet 工作在单节点模式下。此时 **master** 和 **address** 以及 **standalone** 都不必设置。
 * **start** 这是 bootstrap 最后一个环节将启动的 lua 服务，也就是你定制的 skynet 节点的主程序。默认为 main ，即启动 main.lua 这个脚本。这个 lua 服务的路径由下面的 **luaservice** 指定。
+* **sharestring** 调整服务的虚拟机间共享字符串的数量，默认为 4096 ，在某些情况下，调大这个数字可以减少整体内存的使用量。
 
 集群服务用到的配置项：
 * **cluster** 它决定了集群配置文件的路径。
