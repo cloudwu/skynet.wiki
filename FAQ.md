@@ -34,4 +34,4 @@
 
  * skynet 支持 https 吗？
  
- > 暂时只支持 http，可以使用 nginx 来支持。或者把 skynet 当成一个微服务架构来看，那么你可以用 python 或者 java 这些对 https 支持比较完善的工具来开发一个服务处理 https，mysql 也可以用同样的方法。 
+ > 默认只支持 http，但是你可以在 Makefile 中打开 `TLS_MODULE=ltls` 就可以加入 https 支持。但需要额外依赖 openssl 库，请自行安装，并正确设置 `TLS_LIB` 和 `TLS_INC`。
