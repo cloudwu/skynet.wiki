@@ -117,3 +117,13 @@ skynet 提供了一个非常简单的 http 客户端模块。你可以用:
 如果有https的需求，可使用 [lua-webclient](http://github.com/dpull/lua-webclient) 它是libcurl multi interface的简单封装，支持单线程，非阻塞的大量http、https请求。
 
 httpc 可以通过设置 httpc.timeout 的值来控制超时时间。时间单位为 1/100 秒。
+
+https
+=====
+默认skynet是不开启`https`支持，如要使用`https`，需在makefile中开启build `ltls.so`(详情参阅FAQ)。
+
+## https client
+发起https请求，使用的依然是`httpc`模块，只需`host`参数中添加上`protocol`声明， `httpc.request('GET', 'https://google.com', ...)`即为发起https请求。`protocol`默认为`http`。 
+
+## https server
+详情参阅 [simpleweb.lua中https的实现](https://github.com/cloudwu/skynet/blob/master/examples/simpleweb.lua#L32-L50)。
