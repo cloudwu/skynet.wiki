@@ -23,7 +23,7 @@
 * wait() 让出当前的任务执行流程，直到用 wakeup 唤醒它。
 * wakeup(co) 唤醒用 wait 或 sleep 处于等待状态的任务。
 * fork(func, ...) 启动一个新的任务去执行函数 func 。
-* timeout(time, func) 设定一个定时触发函数 func ，在 time * 0.01s 后触发。
+* timeout(time, func) 设定一个定时触发函数 func ，在 time * 2.5毫秒后触发。
 * starttime() 返回当前进程的启动 UTC 时间（秒）。
 * now() 返回当前进程启动后经过的时间 (0.01 秒) 。
 * time() 通过 starttime 和 now 计算出当前 UTC 时间（秒）。
