@@ -10,6 +10,7 @@ local socket = require "skynet.socket"
 
 这样就可以在你的服务中引入这组 api 。
 
+* **socket.listen(host, port, backlog)** 监听客户端的连接
 * **socket.open(address, port)** 建立一个 TCP 连接。返回一个数字 id 。
 * **socket.close(id)** 关闭一个连接，这个 API 有可能阻塞住执行流。因为如果有其它 coroutine 正在阻塞读这个 id 对应的连接，会先驱使读操作结束，close 操作才返回。
 * **socket.close_fd(id)** 在极其罕见的情况下，需要粗暴的直接关闭某个连接，而避免 socket.close 的阻塞等待流程，可以使用它。
