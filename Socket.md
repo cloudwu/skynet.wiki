@@ -6,6 +6,8 @@ skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端
 
 所谓阻塞模式，实际上是利用了 lua 的 coroutine 机制。当你调用 socket api 时，服务有可能被挂起（时间片被让给其他业务处理)，待结果通过 socket 消息返回，coroutine 将延续执行。
 
+### socket api
+
 ```lua
 local socket = require "skynet.socket"
 ```
