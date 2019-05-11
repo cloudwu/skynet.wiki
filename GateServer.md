@@ -1,4 +1,4 @@
-网关服务 (GateSever) 是游戏的接入层, 基本功能是管理客户端的连接, 分割完整的数据包, 转发给对应逻辑服务.
+网关服务 (GateSever) 是游戏的接入层, 基本功能是管理客户端的连接, 分割完整的数据包, 转发给逻辑处理服务.
 
 skynet 提供了一个通用模板 lualib/snax/gateserver.lua.  并且基于 gateserver.lua, 实现了一个定制的网关服务 gate.lua.
 
