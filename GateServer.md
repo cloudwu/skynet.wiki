@@ -5,7 +5,7 @@ skynet 提供了一个通用模板 lualib/snax/gateserver.lua. 同时基于 gate
 TCP 是面向字节流的协议，我们需要把字节流流切割成数据包, 具体的方式见 [分包](#分包).
   
 
-## gateserver 用法
+## gateserver
 
 ```lua
 local gateserver = require "snax.gateserver"
