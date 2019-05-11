@@ -22,7 +22,7 @@ gateserver.start(handler)
 ```lua
 function handler.connect(fd, ipaddr)
 ```
-当一个新客户端被accept后，connect 方法会被回调。 fd 是socket句柄 (不是系统fd). ipaddr是客户端地址. 格式是 "%s:%d". 
+当一个新客户端被accept后，connect 方法会被回调。 fd 是socket句柄 (不是系统fd). ipaddr是客户端地址, 例如 "127.0.0.1:8000". 
 
 ```lua
 function handler.disconnect(fd)
