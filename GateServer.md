@@ -2,7 +2,7 @@
 
 skynet 提供了一个通用模板 lualib/snax/gateserver.lua. 同时基于 gateserver.lua, 实现了一个定制的网关服务 gate.lua.
 
-TCP 是面向字节流的协议，我们需要把字节流流切割成数据包, 具体的方式见 [协议](#wire-protocol).
+TCP 是面向字节流的协议，我们需要把字节流流切割成数据包, 具体的方式见 [分包](#分包).
   
 
 ## gateserver 用法
@@ -67,7 +67,7 @@ gateserver.closeclient(fd) -- 关闭 fd
 ```
 通常用于主动踢掉一个连接。
 
-## wire protocol
+## 分包
 
 这里尽可能的做最简单的约定：
 
