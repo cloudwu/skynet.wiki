@@ -1,6 +1,8 @@
-skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端口，或发起一个 TCP 连接。但具体的操作结果要等待 skynet 的事件回调。skynet 会把结果以 `PTYPE_SOCKET` 类型的消息发送给发起请求的服务。（参考skynet_socket.h）
+skynet 的 C API 采用异步读写，你可以使用 C 调用，监听一个端口，或发起一个 TCP 连接。具体定义在 lua-socket.c.
+框架会把结果以 `PTYPE_SOCKET` 类型的消息, 发送给发起请求的服务。 消息分发见 skynet_socket_poll (skynet_socket.c).
+这个API 叫做 socketdriver, 具体的使用, 你可以学习网关服务 (GateServer) 的源码.
 
-在处理实际业务中，这样的 API 很难使用，所以又提供了一组阻塞模式的 lua API 用于 TCP socket 的读写。它是对 C API 的封装。
+在实际业务中，异步 API 非常难用，所以又提供了一组阻塞模式的 lua API 用于 TCP socket 的读写。它是对socketdriver的封装。
 
 所谓阻塞模式，实际上是利用了 lua 的 coroutine 机制。当你调用 socket api 时，服务有可能被挂起（时间片被让给其他业务处理)，待结果通过 socket 消息返回，coroutine 将延续执行。
 
