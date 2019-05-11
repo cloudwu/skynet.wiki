@@ -1,6 +1,8 @@
-skynet 提供了一个通用模板 lualib/snax/gateserver.lua 来启动一个网关服务器，通过 TCP 连接和客户端交换数据。
+网关服务 (GateSever) 是游戏的接入层, 基本功能是管理客户端的连接, 分割完整的数据包, 转发给对应逻辑服务.
 
-TCP 基于数据流，但一般我们需要以带长度信息的数据包的结构来做数据交换。gateserver 做的就是这个工作，把数据流切割成包的形式转发到可以处理它的地址。
+skynet 提供了一个通用模板 lualib/snax/gateserver.lua.  并且基于 gateserver.lua, 实现了一个定制的网关服务 gate.lua.
+
+TCP 是面向字节流的协议，我们需要把字节流流切割成数据包, 具体的方式见 [协议](#wire-protocol)
 
 ## 用法
 
