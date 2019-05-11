@@ -1,6 +1,6 @@
 网关服务 (GateSever) 是游戏的接入层, 基本功能是管理客户端的连接, 分割完整的数据包, 转发给逻辑处理服务.
 
-skynet 提供了一个通用模板 lualib/snax/gateserver.lua. 同时基于 gateserver.lua, 实现了一个定制的网关服务 gate.lua.
+skynet 提供了一个通用模板 lualib/snax/gateserver.lua. 同时基于 gateserver.lua, 实现了一个网关服务 gate.lua.
 
 TCP 是面向字节流的协议，我们需要把字节流流切割成数据包, 具体的方式见 [分包](#分包).
   
@@ -68,12 +68,24 @@ gateserver.closeclient(fd) -- 关闭 fd
 通常用于主动踢掉一个连接。
 
 ## 分包
-
-这里尽可能的做最简单的约定：
+包格式：
 
 每个包就是 2 个字节 + 数据内容。这两个字节是 Big-Endian 编码的一个数字。数据内容可以是任意字节。
 
 所以，单个数据包最长不能超过 65535 字节。如果业务层需要传输更大的数据块，请在上层业务协议中解决。
+
+skynet 提供一个netpack库用于处理分包问题， 位于lua-netpack.c。netpack根据包格式处理分包问题，
+netpack.filter(queue, msg, size)接口，它返回一个type(“data”, “more”, “error”, “open”, “close”)代表具体IO事件，其后返回每个事件所需参数。
+
+对于SOCKET_DATA事件，filter会进行数据分包，如果分包后刚好有一条完整消息，filter返回的type为”data”，其后跟fd msg size。
+如果不止一条消息，那么数据将被依次压入queue参数中，并且仅返回一个type为”more”。 
+queue是一个userdata，可以通过netpack.pop 弹出queue中的一条消息。
+
+其余type类型”open”，”error”, “close”分别SOCKET_ACCEPT, SOCKET_ERROR, SOCKET_CLOSE事件。
+
+netpack的使用者可以通过filter返回的type来分别进行事件处理。
+
+netpack会尽可能多地分包，交给上层。并且通过一个哈希表保存每个套接字ID对应的粘包，在下次数据到达时，取出上次留下的粘包数据，重新分包.
 
 ### netpack api
 
