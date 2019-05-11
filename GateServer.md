@@ -17,7 +17,7 @@ local handler = {}
 gateserver.start(handler)
 ```
 
-这样就可以启动一个网关服务。handler 是一组自定义的消息处理函数.
+这样就可以启动一个网关服务。handler 是一组自定义的消息回调函数.
 
 ```lua
 function handler.connect(fd, ipaddr)
@@ -27,7 +27,7 @@ function handler.connect(fd, ipaddr)
 ```lua
 function handler.disconnect(fd)
 ```
-当一个连接断开，disconnect 被调用，fd 表示是哪个连接。
+当一个连接断开，disconnect 被回调，fd 表示是哪个连接。
 
 ```lua
 function handler.error(fd, msg)
