@@ -4,7 +4,27 @@
 
 如果你仅仅需要一组只读的结构信息分享给很多服务（比如一些配置数据），你可以把数据写到一个 lua 文件中，让不同的服务加载它。[[Cluster]] 的配置文件就是这样做的。注意：默认 skynet 使用自带的修改版 lua ，会缓存 lua 源文件。当一个 lua 文件通过 loadfile 加载后，磁盘上的修改不会影响下一次加载。所以你需要直接用 io.open 打开文件，再用 load 加载内存中的 string 。
 
-另一个更好的方法是使用 sharedata 模块。
+另一个更好的方法是使用 sharetable 模块。
+
+ShareTable
+==========
+
+Skynet 经过修改过 Lua 虚拟机后，可以直接将一个 table 在不同的虚拟机间共享读取（但不可改变）。这个模块封装了这个特性。
+
+* **sharetable.loadfile(filename, ...)** 从一个源文件读取一个共享表，这个文件需要返回一个 table ，这个 table 可以被多个不同的服务读取。... 是传给这个文件的参数。
+* **sharetable.loadstring(filename, source, ...)** 和 loadfile 类似，但是是从一个字符串读取。
+* **sharetable.loadtable(filename, tbl)** 直接将一个 table 共享。
+* **sharetable.query(filename)** 以 filename 为 key 查找一个被共享的 table 。
+
+注 1：考虑到性能原因，推荐使用 sharetable.loadfile 创建这个共享表。因为使用 sharetable.loadtable 会经过一次序列化和拷贝，对于太大的表，这个过程非常的耗时。
+
+注 2：可以多次 load 同一个 filename 的表，这样的话，对应的 table 会被更新。但是之前用 sharetable.query 引用的 table 不会自动更新。需要使用者有某种机制重新 query 。
+
+注 3 ：一张表一旦被 query 一次，其数据的生命期将一直维持调用 query 的该服务退出。目前没有手段主动消除对一张共享表的引用。
+
+----
+
+以下还有一些过去曾经出现过的类似模块，仅仅因为兼容目的，暂时还在仓库中存在。
 
 ShareData
 =========
