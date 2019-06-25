@@ -61,3 +61,4 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [公主召唤 动漫风放置类游戏(GooglePlay)](https://play.google.com/store/apps/details?id=com.soco.princess.googleplay)
 * [逃出妖境 Roguelike卡牌策略](https://sj.qq.com/myapp/detail.htm?apkName=com.tencent.tmgp.tcyj)
 * 恋爱48天
+* [剑荡江湖](https://play.11h5.com/game/?gameid=563)
