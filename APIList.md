@@ -26,7 +26,7 @@
 * timeout(time, func) 设定一个定时触发函数 func ，在 time * 0.01秒后触发。
 * starttime() 返回当前进程的启动 UTC 时间（秒）。
 * now() 返回当前进程启动后经过的时间 (0.01 秒) 。
-* time() 通过 starttime 和 now 计算出当前 UTC 时间（秒）。
+* time() 通过 starttime 和 now 计算出当前 UTC 时间（单位是秒, 精度是ms）。
 * address(addr) 将一个服务地址转换为一个可供显示的字符串。
 * self() 返回当前服务的地址。
 * exit() 结束当前服务。
