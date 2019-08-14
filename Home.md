@@ -12,7 +12,7 @@ Welcome to the skynet wiki!
 
 当然只有这些仅仅可以让 skynet 内部的服务相互协作。要做到给客户端提供服务，还需要使用 [[Socket]] API ，或者使用已经编写好的 [[GateServer]] 模板解决大量客户端接入的问题。或许你还需要为 C/S 通讯制订一套通讯协议，skynet 并没有规定这个协议，可以自由选择。当然你也可以看看 [[Sproto]] 。
 
-通过这套 [[Socket]] API以及更方便的 [[SocketChannel]]（更容易实现 socket 池和断开重连） ，可以让 skynet 异步调度外部 socket 事件。对外部独立服务的访问，最好都通过这套 API 的封装。如果外部库直接调用系统的 socket ，很可能阻塞住 skynet 的工作线程，发挥不出性能。目前 redis 和 MongoDB 都有内置的封装好的 driver 可供使用。也有社区的同学封装了 [[MySQL]] 库。
+通过这套 [[Socket]] API以及更方便的 [[SocketChannel]]（更容易实现 socket 池和断开重连） ，可以让 skynet 异步调度外部 socket 事件。对外部独立服务的访问，最好都通过这套 API 的封装。如果外部库直接调用系统的 socket ，很可能阻塞住 skynet 的工作线程，发挥不出性能。访问诸如数据库等 [[ExternalService]]，最好可以做一次封装。
 
 如果你找不到你需要的外部组件的 skynet driver ，可以自己来编写，社区欢迎你的贡献。当然，你也可以写一个独立程序和外部组件沟通，再和 skynet 通讯。通讯协议可以自行定义，也可以使用 [[Http]] 协议。另有第三方的库可以选择[1] 支持 websocket。
 
