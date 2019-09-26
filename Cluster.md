@@ -114,7 +114,7 @@ cluster 间的请求大部分会按调用次序排序，即先发出的请求或
 
 由于历史原因，这套命名方案和上一节的方案并存。但这节描述的方案更为推荐。因为这套命名体系仅在 cluster 的模块中存在，并不影响 skynet 底层的命名系统，更容易为日后扩展。而 skynet 底层的命名系统已不再推荐使用。
 
-对应的，cluster.proxy 和 cluster.send、cluster.call 接口可以使用 @ 加字符串来代表通过 cluster.register 注册的服务，代替 service，防止因节点重启可能引起服务地址变化，导致调用失败。
+对应的，`cluster.proxy` 和 `cluster.send` 、 `cluster.call` 接口可以使用 @ 加字符串来代表通过 `cluster.register` 注册的服务，代替 service，防止因节点重启可能引起服务地址变化，导致调用失败。
 
 Cluster 配置更新
 =========
@@ -135,4 +135,4 @@ Cluster 和 [[Snax]] 服务
 
 如果全部条件满足，那么你可以用 `cluster.snax(node, name [,address])` 来生成一个远程 snax 服务对象。
 
-当你只给出 node 和 name 时，相当于去目标 node 上使用 snax.queryservice 获取一个服务名对应的地址；如果给出了第三个参数 address ，那么 address 就是 snax 服务的地址，而 name 则是它的服务类型（ 绑定 snax 服务需要这个类型，具体见 snax.bind ）。
+当你只给出 node 和 name 时，相当于去目标 node 上使用 `snax.queryservice` 获取一个服务名对应的地址；如果给出了第三个参数 address ，那么 address 就是 snax 服务的地址（可以使用 @ 加字符串表示通过[远端名字服务](#远端名字服务)注册的名称），而 name 则是它的服务类型（ 绑定 snax 服务需要这个类型，具体见 snax.bind ）。
