@@ -57,7 +57,7 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [魂武 卡牌策略格斗](https://www.taptap.com/app/54682)
 
-* [FreeIOE 开源的工业智能数据网关项目](https://github.com/freeioe/freeioe)
+* [FreeIOE 开源的工业边缘计算智能网关项目](https://github.com/freeioe/freeioe)
 * [公主召唤 动漫风放置类游戏(GooglePlay)](https://play.google.com/store/apps/details?id=com.soco.princess.googleplay)
 * [逃出妖境 Roguelike卡牌策略](https://sj.qq.com/myapp/detail.htm?apkName=com.tencent.tmgp.tcyj)
 * 恋爱48天
