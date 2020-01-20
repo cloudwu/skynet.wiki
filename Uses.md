@@ -62,3 +62,4 @@ If you use skynet in your project, and want to add it to this list, please conta
 * 恋爱48天
 * [剑荡江湖](https://play.11h5.com/game/?gameid=563)
 * [伊丁天堂](http://teon.lakoo.cn/)
+* [三国志战略版](https://sgz.ejoy.com/)
