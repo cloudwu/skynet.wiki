@@ -129,8 +129,6 @@ https://github.com/sanikoyes/skynet/tree/vs2013
 
 @dpull added tutorial of How to Use MinGW to Compile Skynet Windows Version, it's mainly for producers to test config file changes.
 
-[![Build status](https://ci.appveyor.com/api/projects/status/9j45lldyxmfdau3r?svg=true)](https://ci.appveyor.com/project/dpull/skynet-mingw)
-
 如有这方面的需要，请自行联系 [[Community]] 。
 
 Please contact [[Community]] if needed.
