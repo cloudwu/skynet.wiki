@@ -119,11 +119,9 @@ skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功�
 
 Skynet doesn't have a plan to support Windows platforms. But developer from Skynet community has successfully migrated it to Windows [4].
 
-[sanikoyes](https://github.com/sanikoyes) 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在：
+[sanikoyes](https://github.com/sanikoyes) 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在： https://github.com/sanikoyes/skynet/tree/vs2013
 
 @sanikoyes added support of Skynet Windows by using VS2013 and latest code from Skynet's main branch, it's just for practicing or learning purposes. Because of the performance problem in event-select, it's not recommended to use it in a production environment.
-
-https://github.com/sanikoyes/skynet/tree/vs2013
 
 [dpull](https://github.com/dpull) 加入了使用 [mingw编译的windows版](https://github.com/dpull/skynet-mingw/)，主要供项目内策划修改配置表后自测用。
 
