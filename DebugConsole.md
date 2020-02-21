@@ -31,6 +31,8 @@ Welcome to skynet console
 
 针对单个 lua 服务的指令有：
 
+* start service_name 用 skynet.newservice 启动一个新的 lua 服务。
+* snax service_name 用 snax.newservice 启动一个新的 snax 服务。
 * exit address 让一个 lua 服务退出。
 * kill address 强制中止一个 lua 服务。
 * info address 让一个 lua 服务汇报自己的内部信息，参见 [[Profile]] 。
