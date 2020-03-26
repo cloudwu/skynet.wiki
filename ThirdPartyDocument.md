@@ -3,12 +3,12 @@
 欢迎在下面的列表中自行补充。
 
 * skynet源码赏析 by Manistein
-https://manistein.github.io/blog/post/server/skynet/skynet%E6%BA%90%E7%A0%81%E8%B5%8F%E6%9E%90/
+https://manistein.github.io/blog/post/server/skynet/skynet%E6%BA%90%E7%A0%81%E8%B5%8F%E6%9E%90/  
 如若github pages访问不稳定，可以尝试以下链接
 http://manistein.club/post/server/skynet/skynet%E6%BA%90%E7%A0%81%E8%B5%8F%E6%9E%90/
 
 * skynet网络机制 by Manistein
-https://manistein.github.io/blog/post/server/skynet/skynet%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%88%B6/
+https://manistein.github.io/blog/post/server/skynet/skynet%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%88%B6/  
 如若github pages访问不稳定，可以尝试以下链接
 http://manistein.club/post/server/skynet/skynet%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%88%B6/
 
