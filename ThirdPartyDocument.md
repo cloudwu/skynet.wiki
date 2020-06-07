@@ -13,4 +13,4 @@
 [点击这里进入文章](http://manistein.club/post/server/skynet/skynet%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%88%B6/)
 
 * 源码剖析 by 刹那风波
-https://blog.csdn.net/column/details/21146.html
+https://blog.csdn.net/zxm342698145/category_9273485.html
