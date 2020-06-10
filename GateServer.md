@@ -121,7 +121,7 @@ skynet.call(gate, "lua", "open", {
 
 ## 其它方案
 
-skynet 并不限制你怎样编写网关，比如你还可以使用这个模块:
+skynet 并不限制你怎样编写网关，比如你还可以使用以下模块:
 
 (tcp)http://blog.codingnow.com/2016/03/skynet_tcp_package.html
 
