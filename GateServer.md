@@ -125,3 +125,4 @@ skynet 并不限制你怎样编写网关，比如你还可以使用这个模块:
 
 (tcp)http://blog.codingnow.com/2016/03/skynet_tcp_package.html
 (websocket)https://gist.github.com/cloudfreexiao/851af8acff4ae5cf225d2ff19a94d327
+(websocket-gate)https://github.com/xzhovo/skynet-websocket-gate
