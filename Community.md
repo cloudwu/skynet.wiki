@@ -3,6 +3,7 @@ IM 群组
 |群组         | 地址 | 说明
 |:-----------|:--- |:---
 |gitter      | [地址](https://gitter.im/skynet-im/) |
+|QQ群        | 欢迎加入skynet开源交流社区 188323917| 
 |QQ群        | 欢迎加入skynet生活群，群聊号码：376148359| 
 |QQ群        | 欢迎面向QQ群710261834编程之skynet| 
 |Telegram    | [地址](https://t.me/skynet123) | 
