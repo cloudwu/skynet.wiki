@@ -9,7 +9,7 @@
 ShareTable
 ==========
 
-Skynet 经过修改过 Lua 虚拟机后，可以直接将一个 table 在不同的虚拟机间共享读取（但不可改变）。这个模块封装了这个特性。
+Skynet 使用修改过的 Lua 虚拟机，可以直接将一个 table 在不同的虚拟机间共享读取（但不可改变）。这个模块封装了这个特性。
 
 * **sharetable.loadfile(filename, ...)** 从一个源文件读取一个共享表，这个文件需要返回一个 table ，这个 table 可以被多个不同的服务读取。... 是传给这个文件的参数。
 * **sharetable.loadstring(filename, source, ...)** 和 loadfile 类似，但是是从一个字符串读取。
