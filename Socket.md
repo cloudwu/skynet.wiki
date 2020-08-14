@@ -45,7 +45,7 @@ socket 的 id 对于整个 skynet 节点都是公开的。也就是说，你可�
 
 * **socket.abandon(id)** 清除 socket id 在本服务内的数据结构，但并不关闭这个 socket 。这可以用于你把 id 发送给其它服务，以转交 socket 的控制权。
 
-* **socket.warning(id, callback)** 当 id 对应的 socket 上待发的数据超过 1M 字节后，系统将回调 callback 以示警告。`function callback(id, size)` 回调函数接收两个参数 id 和 size ，size 的单位是 K 。如果你不设回调，那么将每增加 64K 利用 skynet.error 写一行错误信息。
+* **socket.warning(id, callback)** 当 id 对应的 socket 上待发的数据超过 1M 字节后，系统将回调 callback 以示警告。`function callback(id, size)` 回调函数接收两个参数 id 和 size ，size 的单位是 K 。如果你不设回调，那么将每增加 64K 利用 skynet.error 写一行错误信息。一旦产生过至少一次超出警告，那么在待发缓冲区清空时，还会再产生一个 size 为 0 的消息，示意缓冲区已空。
 
 ### UDP
 
