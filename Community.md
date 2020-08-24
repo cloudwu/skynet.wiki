@@ -28,5 +28,6 @@ IM 群组
 |[C#客户端网络库](https://github.com/Naivebug/game_C-_clientnet)|可用于连入skynet_gameserver_study学习
 |[excel2xx](https://github.com/cupen/excel2xx)|提取 Excel 里的数据，导出为各种结构化的文本。除了提供命令行下的可执行脚本外也提供了 Python API，但后续版本的兼容性不作绝对保证，请自备智慧与勇气。
 |[unity的ecs客户端框架](https://github.com/nottvlike/simple_game_tool_ecs)|一个ecs 框架demo，客户端使用c#，通讯协议使用flatbuffer。
-|Lua 5.3 参考手册|[1.Github Pages 地址](https://cloudwu.github.io/lua53doc/manual.html) [2.加速地址](http://lua.peimin.org/manual.html)
+|Lua 5.3 参考手册|[Github Pages 地址](https://cloudwu.github.io/lua53doc/manual.html)
+
 |[simpleweb](https://github.com/hanxi/simpleweb)|一个用于在网页里控制 skynet 服务器的架子
