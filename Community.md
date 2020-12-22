@@ -30,3 +30,4 @@ IM 群组
 |[unity的ecs客户端框架](https://github.com/nottvlike/simple_game_tool_ecs)|一个ecs 框架demo，客户端使用c#，通讯协议使用flatbuffer。
 |Lua 5.3 参考手册|[Github Pages 地址](https://cloudwu.github.io/lua53doc/manual.html)
 |[simpleweb](https://github.com/hanxi/simpleweb)|一个用于在网页里控制 skynet 服务器的架子
+|[SparkServer](https://github.com/Manistein/SparkServer)|SparkServer是一个基于Actor模型的服务端框架，使用了微软的.Net Framework。SparkServer最初的目标，是服务端能够和Unity客户端共享一些逻辑代码，进而节约开发成本，同时能够无缝整合到skynet的集群机制中。
