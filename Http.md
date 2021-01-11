@@ -120,7 +120,7 @@ httpc 可以通过设置 httpc.timeout 的值来控制超时时间。时间单�
 
 https
 =====
-默认skynet是不开启`https`支持，如要使用`https`，需在makefile中开启build `ltls.so`(详情参阅FAQ)。
+默认skynet是不开启`https`支持，如要使用`https`，需在makefile中开启build `ltls.so`(详情参阅FAQ)，并在 config 文件中添加 `enablessl = true`。
 
 ## https client
 发起https请求，使用的依然是`httpc`模块，只需`host`参数中添加上`protocol`声明， `httpc.request('GET', 'https://google.com', ...)`即为发起https请求。`protocol`默认为`http`。 
