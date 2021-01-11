@@ -33,9 +33,9 @@ apt-get install readline-dev autoconf
 apt-get install libreadline-dev autoconf  (for ubuntu 16.04)
 ```
 
-skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译器编译。所以你需要先安装 gcc 4.4及以上版本。（Clang 应该也没有问题）。它还需要 GNU Make 以运行 Makefile 脚本。
+skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译器编译。所以你需要先安装 gcc 4.9 及以上版本。（Clang 应该也没有问题）。它还需要 GNU Make 以运行 Makefile 脚本。
 
-All the source code of Skynet and third-party libs can be compiled in C99 mode. So you'll need to install GCC 4.4 or above (Clang should work as well) first. And GNU Make is also required in order to run Makefile script.
+All the source code of Skynet and third-party libs can be compiled in C99 mode. So you'll need to install GCC 4.9 or above (Clang should work as well) first. And GNU Make is also required in order to run Makefile script.
 
 About jemalloc[2] 和 malloc hook
 ----
