@@ -34,4 +34,4 @@
 
  * skynet 支持 https 吗？
  
- > 默认只支持 http，但是你可以在 Makefile 中打开 `TLS_MODULE=ltls` 就可以加入 https 支持。但需要额外依赖 openssl 库，请自行安装，并正确设置 `TLS_LIB` 和 `TLS_INC`。
+ > 默认只支持 http，但是你可以在 Makefile 中打开 `TLS_MODULE=ltls` 就可以加入 https 支持。但需要额外依赖 openssl 库，请自行安装，并正确设置 `TLS_LIB` 和 `TLS_INC`。同时，你需要在 [[Config]] 文件中增加一行 `enablessl = true` 。
