@@ -22,6 +22,10 @@ local handler = {}
 gateserver.start(handler)
 ```
 
+注：gateserver.start 会调用 skynet.start 。如果你希望自己控制 skynet.start 的时机，那么可以将 handler.embed 设置为 true 。
+
+Notice : gateserver.start will call skynet.start unless handler.embed == true .
+
 这样就可以启动一个网关服务。handler 是一组自定义的消息回调函数.
 
 Then gate server gets started. Handler is a set of user-defined callback functions.
