@@ -12,7 +12,7 @@
 如若github pages访问不稳定，可以尝试以下链接
 [点击这里进入文章](http://manistein.club/post/server/skynet/skynet%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%88%B6/)
 
-* skynet深度使用lua，理解lua有助于更好地使用skynet，关于lua可以参考[构建Lua解释器](https://zhuanlan.zhihu.com/p/49972755)系列(by Manistein)
+* skynet深度使用lua，理解lua有助于更好地使用skynet，这里有一篇关于lua解释器的剖析，虽然不是写的最好，但是应该可以说得上是用心之作[构建Lua解释器](https://zhuanlan.zhihu.com/p/49972755)系列(by Manistein)
 
 * 源码剖析 by 刹那风波
 https://blog.csdn.net/zxm342698145/category_9273485.html
