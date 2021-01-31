@@ -64,3 +64,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [伊丁天堂](http://teon.lakoo.cn/)
 * [三国志・战略版](https://sgz.ejoy.com/)
 * [browserquest-skynet(MMORPG)](https://github.com/yuanfengyun/browserquest-skynet)
+
+* [摸金校尉之天字卷](https://play.11h5.com/game/?gameid=854)
+
