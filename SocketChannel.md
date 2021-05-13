@@ -88,7 +88,10 @@ local resp = channel:request(req, dispatch)
 
 ----
 
-request 还有第三个参数 padding ，这是用来将体积巨大的消息拆分成多个包发出用的（如果你的协议支持）。padding 需求是一个 table ，里面有若干字符串。如果提供了 padding 参数，socket channel 将连同 req 以及 padding 数组里的字符串，利用 [[Socket]] 的低优先级通道发出（使用 socket.lwrite）。
+request 还有第三个参数 padding ，这是用来将体积巨大的消息拆分成多个包发出用的（如果你的协议支持）。
+
+padding 只可在 session 模式下使用。
+padding 需要是一个 table ，里面有若干字符串（每个字符串都应该包含 session 且能被 session 模式的 response 函数解析）。如果提供了 padding 参数，socket channel 将连同 req 以及 padding 数组里的字符串，利用 [[Socket]] 的低优先级通道发出（使用 socket.lwrite）。
 
 这种用法下的 response 函数，应该多返回一个 padding 值。即，对于模式一返回 succ:boolean  data:string  padding:boolean 三个值；对于模式二，返回 session:number succ:boolean data:string padding:boolean 四个值。
 
