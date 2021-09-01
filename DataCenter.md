@@ -12,7 +12,7 @@ In the early implementation of Skynet, it offers a naming service, from the name
 
 datacenter 类似一个全网络共享的注册表。它是一个树结构，任何人都可以向其中写入一些合法的 lua 数据，其它服务可以从中取出来。所以你可以把一些需要跨节点访问的服务，自己把其地址记在 datacenter 中，需要的人可以读出。
 
-Datacenter is kind of a shared registration form over the network. it's in tree struct, anybody can write data in with valid Lua format, the other services can get data from there. So you can put the address of services that require across nodes data sharing in Datacenter and data consumer can read it.
+Datacenter is similar to a shared registry for the network. It's in tree struct, anybody can write data in with valid Lua format, the other services can get data from there. So you can put the address of services that require across nodes data sharing in Datacenter and data consumer can read it.
 
 datacenter 是一个 lua 库，使用：
 
