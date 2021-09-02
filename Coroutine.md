@@ -26,7 +26,6 @@ In this module, a new API gets added:
 By default `co` is `coroutine.running()`.
 
 限制
-
 Limitation
 ====
 
