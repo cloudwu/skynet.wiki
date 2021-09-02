@@ -51,9 +51,7 @@ Compared to [[UniqueService]], datacenter is more flexible. You can use it to ex
 
 
 在cluster模式下使用
-
-Use it cluster mode
-
+Use in cluster mode
 =====
 该功能在cluster模式下不能直接使用，需要自己实现。
 
