@@ -6,6 +6,8 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [a talkbox build with skynet](https://github.com/forthxu/talkbox)
 
+* [棋牌游戏服务器](https://github.com/nybdech/skynet-qp-server)
+
 * [多房间类mud游戏服务器](https://github.com/greathqy/mud_build_on_skynet)
 
 * [天天来战](http://ttlz.qq.com)
