@@ -10,24 +10,24 @@ git clone https://github.com/cloudwu/skynet.git
 
 或者下载最新的 release 包[1]，自行解开。但下载的源代码包中并不包含 jemalloc[2] ，请自行下载放在 3rd/jemalloc 目录下。
 
-Or download the latest release package [1] and decompress it. However, source code doesn't include  jemalloc [2], you'll need to download it manually and put it in 3rd/jemalloc directory.
+Or download the latest release package [1] and decompress it. However, source code doesn't include jemalloc [2], you'll need to download it manually and put it in 3rd/jemalloc directory.
 
 编译工具 Compiling Tool
 ======
 
-skynet 的开发环境是 Ubuntu Linux 。但同时也应该能在其它 Linux 平台编译运行。它同时支持 MacOSX 及 FreeBSD ，没有经过严格测试、不保证没有问题。
+skynet 的开发环境是 Ubuntu Linux 。但同时也应该能在其它 Linux 平台编译运行。它同时支持 macOS 及 FreeBSD ，没有经过严格测试、不保证没有问题。
 
 Skynet is developed in Ubuntu Linux environment, it should also work in other Linux environments. It supports both MacOSX and FreeBSD, though it's not tested in these environments.
 
-mac osx
+macOS
 ```
 brew install readline autoconf
 ```
-centos
+CentOS
 ```
 yum install -y readline-devel autoconf
 ```
-ubuntu
+Ubuntu
 ```
 apt-get install readline-dev autoconf
 apt-get install libreadline-dev autoconf  (for ubuntu 16.04)
