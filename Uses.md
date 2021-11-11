@@ -23,10 +23,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [某小型多人角色扮演游戏服务器](https://github.com/jintiao/some-mmorpg)
 * [metoo](https://github.com/fztcjjl/metoo)
 
-* [在线坦克游戏](https://github.com/yuanfengyun/tank90_online)
-
-* [麻将游戏服务器](https://github.com/yuanfengyun/mj_server)
-
 * [枪战英雄(全民枪神,终极枪王)](http://qzyx.4399sy.com/)
 
 * [逍遥西游](http://xyxy.immomogame.com/)
@@ -44,8 +40,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [秘境物语](http://mjwy.ztgame.com/)
 
 * [美食战争](http://foodgame.61games.cn/web/main.html)
-
-* [中国象棋服务器](https://github.com/yuanfengyun/chess_server)
 
 * [钢炼之魂](http://www.9game.cn/glzh/)
 
