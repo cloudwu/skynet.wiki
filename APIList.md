@@ -47,7 +47,7 @@
 * retpack(...) 将消息用 pack 打包，并调用 ret 回应。
 * response([packfunc]) 生成一个回应函数，用于在将来回应当前任务。当消息不使用默认的 lua 类型时，需提供对应的消息打包函数。
 * error(msg) 向 log 服务发送一条消息。
-* pack(...) 用默认的 lua 类型打包一个消息，返回可供内部调用的指针和长度。
+* pack(...) 用默认的 lua 类型打包一个消息，返回可供内部调用的指针和长度。使用int保存大小，所以被打包的不能超过2^(32-1)。
 * packstring(...) 用默认的 lua 类型打包一个消息，返回一个 lua 字符串。
 * unpack(msg [, sz]) 将 pack 或 packstring 打包的消息解包，若没有 sz 则 msg 必须为一个 lua 字符串 。
 * tostring(msg, sz) 将一个指针和长度定义的消息包转换成一个字符串。
