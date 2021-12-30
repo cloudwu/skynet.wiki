@@ -31,3 +31,5 @@ IM 群组
 |Lua 5.3 参考手册|[Github Pages 地址](https://cloudwu.github.io/lua53doc/manual.html)
 |[simpleweb](https://github.com/hanxi/simpleweb)|一个用于在网页里控制 skynet 服务器的架子
 |[SparkServer](https://github.com/Manistein/SparkServer)|SparkServer是一个基于Actor模型的服务端框架，使用了微软的.Net Framework。SparkServer最初的目标，是服务端能够和Unity客户端共享一些逻辑代码，进而节约开发成本，同时能够无缝整合到skynet的集群机制中。关于SparkServer的设计思想，希望解决的问题等，可以查看[这篇](http://manistein.club/post/server/csharp/csharp%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%A1%86%E6%9E%B6%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0/)
+|[wlua](https://github.com/hanxi/wlua)| 基于 skynet 实现的 web 开发框架，可以参考这个 [hanxi/wlua-demo](https://github.com/hanxi/wlua-demo) 使用
+|[skynet-demo](https://github.com/hanxi/skynet-demo) | 实用的 skynet 实战相关的使用示例，欢迎提需求
