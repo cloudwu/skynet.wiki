@@ -34,6 +34,31 @@ Then, you can input debug commands, input help to list all supported commands. T
 
 A command usually has this format: command address, some of the commands have no address and are for all services, try using:  01000001 this format to specify a service address: column prefix 8 digits hex value, r you can emit the first two digits and following 0s, eg:  01000001 is short for 1. All active services can be listed using the list command. 
 
+同时也支持使用 curl 发送 HTTP GET 请求来执行命令：
+
+It also supports using curl to send HTTP GET requests to execute commands：
+
+```
+> curl --http0.9 'http://127.0.0.1:8000/list'
+Welcome to skynet console
+:01000004       snlua cmaster
+:01000005       snlua cslave
+:01000007       snlua datacenterd
+:01000008       snlua service_mgr
+:0100000a       snlua protoloader
+:0100000b       snlua console
+:0100000c       snlua debug_console 8000
+:0100000d       snlua simpledb
+:0100000e       snlua watchdog
+:0100000f       snlua gate
+<CMD OK>
+> curl --http0.9 'http://127.0.0.1:8000/call/:01000008/"LIST"'
+Welcome to skynet console
+1       protoloader::0100000a
+n       1
+<CMD OK>
+```
+
 常用的针对所有 lua 服务的指令有：
 
 The most used commands for Lua services are:
