@@ -3,7 +3,7 @@
 **skynet** [[LuaAPI]]
 
 构建服务需要的 API ：
-* register_protocol(class) 在当前服务类注册一类消息的处理机制。
+* register_protocol(class) 在当前服务内注册一类消息的处理机制。
 * start(func) 用 func 函数初始化服务，并将消息处理函数注册到 C 层，让该服务可以工作。
 * init(func) 若服务尚未初始化完成，则注册一个函数等服务初始化阶段再执行；若服务已经初始化完成，则立刻运行该函数。
 * dispatch(type, func) 为 type 类型的消息设定一个处理函数。
