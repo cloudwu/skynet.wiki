@@ -16,6 +16,7 @@ Skynet 使用修改过的 Lua 虚拟机，可以直接将一个 table 在不同�
 * **sharetable.loadtable(filename, tbl)** 直接将一个 table 共享。
 * **sharetable.query(filename)** 以 filename 为 key 查找一个被共享的 table 。
 * **sharetable.update(filenames)** 更新一个或多个 key 。
+* **sharetable.queryall(filenamelist)** 查询多个共享表，若 filenamelist 为 nil，则会查询全部。返回是一个列表。
 
 注 1：考虑到性能原因，推荐使用 sharetable.loadfile 创建这个共享表。因为使用 sharetable.loadtable 会经过一次序列化和拷贝，对于太大的表，这个过程非常的耗时。
 
