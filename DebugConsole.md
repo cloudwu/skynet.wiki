@@ -39,7 +39,7 @@ A command usually has this format: command address, some of the commands have no
 It also supports using curl to send HTTP GET requests to execute commands：
 
 ```
-> curl --http0.9 'http://127.0.0.1:8000/list'
+> curl --http0.9 --noproxy "*" 'http://127.0.0.1:8000/list'
 Welcome to skynet console
 :01000004       snlua cmaster
 :01000005       snlua cslave
@@ -52,7 +52,7 @@ Welcome to skynet console
 :0100000e       snlua watchdog
 :0100000f       snlua gate
 <CMD OK>
-> curl --http0.9 'http://127.0.0.1:8000/call/:01000008/"LIST"'
+> curl --http0.9 --noproxy "*" 'http://127.0.0.1:8000/call/:01000008/"LIST"'
 Welcome to skynet console
 1       protoloader::0100000a
 n       1
