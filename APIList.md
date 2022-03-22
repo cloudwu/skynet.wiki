@@ -124,6 +124,8 @@
 
 待补充：
 
+**skynet.request** <https://github.com/cloudwu/skynet/blob/master/test/testselect.lua>
+
 **skynet.db.redis**
 
 **skynet.db.mongo**
