@@ -33,3 +33,4 @@ IM 群组
 |[wlua](https://github.com/hanxi/wlua)| 基于 skynet 实现的 web 开发框架，可以参考这个 [hanxi/wlua-demo](https://github.com/hanxi/wlua-demo) 使用
 |[skynet-demo](https://github.com/hanxi/skynet-demo) | 实用的 skynet 实战相关的使用示例，欢迎提需求
 |[skynet-admin](https://github.com/CenWuCN/skynet-admin)|一个可以通过 web 网页(使用 vue3 + typescript)查看 skynet 服务器各项信息的 demo
+|[hanxi/skynet-admin](https://github.com/hanxi/skynet-admin)|批量监控 skyent cluster 集群的网页后台，无需修改原有 skynet 节点代码，无缝接入。
