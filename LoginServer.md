@@ -35,7 +35,7 @@ LoginServer 并不干涉你用哪种策略，可以自由定制。但对于后�
 
 ## 使用
 
-lualib/snax/loginserver.lua 是一个辅助库，帮助你实现登陆模块。
+[lualib/snax/loginserver.lua](https://github.com/cloudwu/skynet/blob/master/lualib/snax/loginserver.lua) 是一个辅助库，帮助你实现登陆模块。
 
 ```lua
 local login = require "snax.loginserver"
