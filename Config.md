@@ -73,9 +73,9 @@ lua 服务由 snlua 提供，它会查找一些配置项以加载 lua 代码：
  * **SERVICE_NAME** 第一个参数，通常是服务名。
  * **SERVICE_NAME** is the first parameter, it's usually the service name.
  * **LUA_PATH** config 文件中配置的 lua_path 。
- * **LUA_PATH** lua_patch item from config file.
+ * **LUA_PATH** lua_path item from config file.
  * **LUA_CPATH** config 文件中配置的 lua_cpath 。
- * **LUA_CPATH** lua_cpatch item from config file.
+ * **LUA_CPATH** lua_cpath item from config file.
  * **LUA_PRELOAD** config 文件中配置的 preload 。
  * **LUA_PRELOAD** preload item from config file.
  * **LUA_SERVICE** config 文件中配置的 luaservice 。
