@@ -31,7 +31,7 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [战场双马尾](http://www.shuangmawei.net/) 
 
-* [六界](http://lj.awo.cn/phone/)
+* [六界](https://www.9game.cn/liujie/)
 
 * [永恒手游](http://yh.tuyoo.com/)
 
@@ -58,6 +58,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [伊丁天堂](http://teon.lakoo.cn/)
 * [三国志・战略版](https://sgz.ejoy.com/)
 
-
 * [摸金校尉之天字卷](https://play.11h5.com/game/?gameid=854)
 
+* [指点三国](https://play.google.com/store/apps/details?id=com.bluelaugh.magic3k)
