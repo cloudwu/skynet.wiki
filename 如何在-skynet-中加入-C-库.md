@@ -1,6 +1,6 @@
 ## 直接修改 Makefile 的方案
 
-参考 [如何在 skyent 中加入 lua-cjson 库](https://github.com/hanxi/skynet/blob/cjson/CJSON.md)
+参考 [如何在 skynet 中加入 lua-cjson 库](https://github.com/hanxi/skynet/blob/cjson/CJSON.md)
 
 ## skynet 作为 submodule 的方案
 
