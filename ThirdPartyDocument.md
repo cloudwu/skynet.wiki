@@ -16,3 +16,6 @@
 
 * 源码剖析 by 刹那风波
 https://blog.csdn.net/zxm342698145/category_9273485.html
+
+* skynet学习视频
+[点击进入视频]https://www.bilibili.com/video/BV19d4y1678X
