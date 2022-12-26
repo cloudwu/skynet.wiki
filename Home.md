@@ -6,7 +6,7 @@ Welcome to the skynet wiki!
 
 Skynet is a lightweight framework designed for online game servers. Although from the feedback of the [[Community]] , it's not limited as a game server framework. On the [[Uses]] page, it shows a few projects that have used or currently using Skynet, but there are way more projects than listed. And welcome to be the next user.
 
-如果你对 skynet 毫无了解，那么可以先阅读一下 [[GettingStarted]]。由于 skynet 本身并不复杂，同时建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。还有一些同学自发编写的第三方文档 [[ThirdPartyDocument]] 和 视频 [[Video tutorial]] 供参考。
+如果你对 skynet 毫无了解，那么可以先阅读一下 [[GettingStarted]]。由于 skynet 本身并不复杂，同时建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。还有一些同学自发编写的第三方文档 [[ThirdPartyDocument]] 和 视频 [[VideoTutorial]] 供参考。
 
 If you are new to Skynet, the best way to start is GettingStarted. And because the implementation of Skynet is not complicated, I would recommend you read source code as well. There are reference [[Blogs]] helping you understand the thoughts, design and version changes. There is also an unofficial doc [[ThirdPartyDocument]] .
 
