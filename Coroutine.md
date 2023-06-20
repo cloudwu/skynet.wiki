@@ -17,9 +17,9 @@ local coroutine = require "skynet.coroutine"
 
 In this module, a new API gets added:
 
-`skynet.coroutine.thread(co)` ，它返回两个值，第一个是该 co 是由哪个 skynet thread 间接调用的。如果 co 就是一个 skynet thread ，那么这个值和 `coroutine.running()` 一致，且第二个返回值为 true ，否则第二个返回值为 false 。这第二个返回值可以用于判断一个 co 是否是由 `skynet.coroutine.create` 或 `skynet.coroutine.wrap` 创建出来的 coroutine 。
+`coroutine.thread(co)` ，它返回两个值，第一个是该 co 是由哪个 skynet thread 间接调用的。如果 co 不是一个 skynet thread ，那么这个值和 `coroutine.running()` 一致，且第二个返回值为 true ，否则第二个返回值为 false 。这第二个返回值可以用于判断一个 co 是否是由 `skynet.coroutine.create` 或 `skynet.coroutine.wrap` 创建出来的 coroutine 。
 
-`skynet.coroutine.thread(co)` returns two values, the first one is the thread of indirect caller that invokes this `co`. If `co` is a Skynet thread,  it'll return the same value as `coroutine.running()` and the second value will be true, otherwise it'll return false. the second return value can be used to check if `co` is coming from `skynet.coroutine.create` or `skynet.coroutine.wrap`.
+`skynet.coroutine.thread(co)` returns two values, the first one is the thread of indirect caller that invokes this `co`. If `co` is not a Skynet thread,  it'll return the same value as `coroutine.running()` and the second value will be true, otherwise it'll return false. the second return value can be used to check if `co` is coming from `skynet.coroutine.create` or `skynet.coroutine.wrap`.
 
 这里的 co 的默认值为 `coroutine.running()`。
 
