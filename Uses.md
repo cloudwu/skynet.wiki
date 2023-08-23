@@ -21,6 +21,8 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [某小型多人角色扮演游戏服务器](https://github.com/jintiao/some-mmorpg)
 * [metoo](https://github.com/fztcjjl/metoo)
 
+* [browserquest-skynet](https://github.com/yuanfengyun/browserquest-skynet)
+
 * [枪战英雄(全民枪神,终极枪王)](http://qzyx.4399sy.com/)
 
 * [逍遥西游](http://xyxy.immomogame.com/)
