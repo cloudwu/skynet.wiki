@@ -66,3 +66,7 @@ If you use skynet in your project, and want to add it to this list, please conta
 * [摸金校尉之天字卷](https://play.11h5.com/game/?gameid=854)
 
 * [指点三国](https://play.google.com/store/apps/details?id=com.bluelaugh.magic3k)
+
+* [完蛋我被美女包围了](https://store.steampowered.com/app/2322560/_/)
+
+
