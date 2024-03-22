@@ -115,9 +115,6 @@ If you have problems with Lua compiling, please read http://www.lua.org/manual/5
 
 Windows
 =====
-skynet 没有支持 Windows 平台的计划。但社区中有 Mr.j 同学成功移植到 Windows 下[4]。
-
-Skynet doesn't have a plan to support Windows platforms. But developer from Skynet community has successfully migrated it to Windows [4].
 
 [sanikoyes](https://github.com/sanikoyes) 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在： https://github.com/sanikoyes/skynet/tree/vs2013
 
