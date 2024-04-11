@@ -8,4 +8,3 @@
 * [InfluxDB(open source time series databas) ](https://github.com/cloudfreexiao/skynet_influxdb)
 * [NATS(a simple, secure and performant communications system for digital systems, services and devices)](https://github.com/cloudfreexiao/skynet_nats)
 * [rpc thrift ](https://github.com/cloudfreexiao/skynet_thrift)
-* [guid](https://github.com/hanxi/skynet-demo/blob/master/service/guidd.lua) 类似美团的Leaf-segment数据库方案分布式ID生成服务 Leaf-segment database distrubuted ID generator service, similar to what Meituan does.
