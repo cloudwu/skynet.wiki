@@ -69,6 +69,6 @@ If you use skynet in your project, and want to add it to this list, please conta
 
 * [完蛋我被美女包围了](https://store.steampowered.com/app/2322560/_/)
 
-* [白噪生存指南](https://www.biligame.com/detail/?id=110985)
+* [白噪生存指南](https://store.steampowered.com/app/2935980/_/)
 
 
