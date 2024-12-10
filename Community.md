@@ -36,5 +36,5 @@ IM 群组
 |[skynet-admin](https://github.com/CenWuCN/skynet-admin)|一个可以通过 web 网页(使用 vue3 + typescript)查看 skynet 服务器各项信息的 demo
 |[hanxi/skynet-admin](https://github.com/hanxi/skynet-admin)|批量监控 skyent cluster 集群的网页后台，无需修改原有 skynet 节点代码，无缝接入。
 |[hanxi/skynet-cmake](https://github.com/hanxi/skynet-cmake)|另一个对skynet无任何改动的windows版(cmake+clang+vs2022)
-|[huahua132/skynet)fly](https://github.com/huahua132/skynet_fly)|致力于服务端对skynet的最佳实践,开箱即用的框架
+|[huahua132/skynet_fly](https://github.com/huahua132/skynet_fly)|致力于服务端对skynet的最佳实践,开箱即用的框架
 
