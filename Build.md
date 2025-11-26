@@ -20,17 +20,30 @@ skynet 的开发环境是 Ubuntu Linux 。但同时也应该能在其它 Linux �
 Skynet is developed in Ubuntu Linux environment, it should also work in other Linux environments. It supports both MacOSX and FreeBSD, though it's not tested in these environments.
 
 macOS
-```
+```bash
 brew install readline autoconf
 ```
+
 CentOS
-```
+```bash
 yum install -y readline-devel autoconf
 ```
+
 Ubuntu
-```
+```bash
 apt-get install readline-dev autoconf
 apt-get install libreadline-dev autoconf  (for ubuntu 16.04)
+```
+
+Debian13
+```bash
+apt-get install -y --no-install-recommends \
+    build-essential \
+    make \
+    pkg-config \
+    autoconf \
+    automake \
+    libtool
 ```
 
 skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译器编译。所以你需要先安装 gcc 4.9 及以上版本。（Clang 应该也没有问题）。它还需要 GNU Make 以运行 Makefile 脚本。
@@ -89,9 +102,9 @@ make linux MALLOC_STATICLIB= SKYNET_DEFINES=-DNOUSE_JEMALLOC
 About lua
 ====
 
-skynet 自带了一份 Lua 5.3 的源代码。并在官方版本的基础上做了一点小修改。
+skynet 自带了一份 Lua 5.4 的源代码。并在官方版本的基础上做了一点小修改。
 
-Skynet has a copy of Lua 5.3. It'a revised version of the official Lua.
+Skynet has a copy of Lua 5.4. It'a revised version of the official Lua.
 
 这是因为，skynet 框架有可能启动大量的 lua 虚拟机。而大量的 Lua 虚拟机中运行的是相同的代码。skynet 带的修改版 Lua 实现会尽量共享相同的 Lua 函数原型以节约内存、提高初始化 Lua 虚拟机的速度。其副作用是，通过 loadfile `luaL_loadfile` 等加载过的 lua 文件，不会再次从文件系统加载（但你可以通过 code cache 接口重置）。
 
@@ -105,9 +118,9 @@ Besides, for debugging convenience, Skynet has patched Lua VM as well, which mak
 
 If you don't like this design, you can link your own Lua lib. To do this, change `LUA_LIB`  and `LUA_INC` in Makefile.
 
-注：skynet 需要 Lua 5.3 版，不支持 Lua 5.1 以及 LuaJIT 。
+注：skynet 需要 Lua 5.4 版，不支持 Lua 5.1 以及 LuaJIT 。
 
-Note: Skynet requires Lua 5.3, and it doesn't support Lua 5.1 and LuaJIT.
+Note: Skynet requires Lua 5.4, and it doesn't support Lua 5.1 and LuaJIT.
 
 如果你在编译 lua 的过程中遇到问题，请仔细阅读：http://www.lua.org/manual/5.3/readme.html
 
@@ -115,6 +128,19 @@ If you have problems with Lua compiling, please read http://www.lua.org/manual/5
 
 Windows
 =====
+
+Debian13 可以通过安装 MinGW 环境编译出 Windows 可执行文件：
+
+Debian13 can compile the Windows executable by installing the MinGW environment:
+
+```bash
+apt-get install -y --no-install-recommends \
+    mingw-w64 \
+    mingw-w64-tools \
+    mingw-w64-i686-dev \
+    mingw-w64-x86-64-dev
+make cleanall && make mingw
+```
 
 [sanikoyes](https://github.com/sanikoyes) 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在： https://github.com/sanikoyes/skynet/tree/vs2013
 
