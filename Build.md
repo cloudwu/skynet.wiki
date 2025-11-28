@@ -46,6 +46,11 @@ apt-get install -y --no-install-recommends \
     libtool
 ```
 
+Docker
+```bash
+docker run -v.:/workspace hanxi/skynet-builder bash -c "make cleanall && make linux"
+```
+
 skynet 所有代码以及引用的第三方库都可以被支持 C99 的编译器编译。所以你需要先安装 gcc 4.9 及以上版本。（Clang 应该也没有问题）。它还需要 GNU Make 以运行 Makefile 脚本。
 
 All the source code of Skynet and third-party libs can be compiled in C99 mode. So you'll need to install GCC 4.9 or above (Clang should work as well) first. And GNU Make is also required in order to run Makefile script.
@@ -140,6 +145,11 @@ apt-get install -y --no-install-recommends \
     mingw-w64-i686-dev \
     mingw-w64-x86-64-dev
 make cleanall && make mingw
+```
+
+Docker
+```bash
+docker run -v.:/workspace hanxi/skynet-builder bash -c "make cleanall && make mingw"
 ```
 
 [sanikoyes](https://github.com/sanikoyes) 加入了windows平台的skynet支持，使用vs2013编译，支持skynet最新版，仅供学习/日常开发使用，由于性能方面的问题（event-select），请勿在生产环境使用windows版，地址在： https://github.com/sanikoyes/skynet/tree/vs2013
