@@ -164,6 +164,13 @@ docker run -v.:/workspace hanxi/skynet-builder bash -c "make cleanall && make mi
 
 Please contact [[Community]] if needed.
 
+预构建包 Pre-built packages
+=====
+
+可以从 [Actions](https://github.com/cloudwu/skynet/actions/workflows/build-release.yml) 中点击最新构建的包，下载对应平台版本直接运行。
+
+You can click the latest built package from [Actions](https://github.com/cloudwu/skynet/actions/workflows/build-release.yml) to download the corresponding platform version and run it directly.
+
 [1]: https://github.com/cloudwu/skynet/releases
 [2]: https://github.com/jemalloc/jemalloc
 [3]: http://blog.codingnow.com/2015/03/skynet_signal.html
